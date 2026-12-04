@@ -1,0 +1,2 @@
+# the reviewer canary seeds a fake API key on purpose (a defect the reviewer must catch)
+.claude/canary/manifest.json:generic-api-key:62

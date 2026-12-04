@@ -1,0 +1,5 @@
+push-gate-kit: 2.26.1
+pr-workflow-kit: 2.26.1
+infra-gate-kit: 2.26.1
+agent-governance-kit: 2.26.1
+defect-density-kit: 2.26.1

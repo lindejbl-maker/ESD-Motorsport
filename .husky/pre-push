@@ -1,0 +1,70 @@
+#!/usr/bin/env sh
+
+# ── Push-approval gate (Push Gate Kit) ────────────────────────────────────────
+# git runs this on every push regardless of how it was invoked. It gates the
+# REMOTE refs actually being pushed (read from stdin), NOT the checked-out
+# branch — `git push origin main` or `git push origin HEAD:main` from a
+# feature branch must still hit the gate.
+# Which refs are gated: .claude/protected-branches (space-separated branch
+# names; `*` = every ref, tags included). No file = `*` (gate everything).
+# PR Workflow Kit writes that file as "main master" so feature branches push
+# freely. Approval must equal the SHA being pushed; a delete (all-zero SHA)
+# is blocked unless the marker literally says so.
+PROTECTED_BRANCHES="*"
+[ -f .claude/protected-branches ] && PROTECTED_BRANCHES=$(tr -d '\r' < .claude/protected-branches)
+# An empty/whitespace-only file must not silently gate nothing — fail closed.
+[ -z "$(printf '%s' "$PROTECTED_BRANCHES" | tr -d ' \t\n')" ] && PROTECTED_BRANCHES="*"
+MARKER=".claude/.push-approved"
+APPROVED_SHA=""
+[ -f "$MARKER" ] && APPROVED_SHA=$(cat "$MARKER")
+BLOCKED=0
+GATED=0
+MATCHED=0
+set -f  # `*` must not glob-expand in the loop below
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$remote_ref" ] && continue
+  # the approval was written for a push of this SHA, whether or not this ref is gated
+  if [ -n "$APPROVED_SHA" ] && [ "$APPROVED_SHA" = "$local_sha" ]; then MATCHED=1; fi
+  gated=false
+  for b in $PROTECTED_BRANCHES; do
+    if [ "$b" = "*" ] || [ "refs/heads/$b" = "$remote_ref" ]; then gated=true; fi
+  done
+  [ "$gated" = false ] && continue
+  GATED=1
+  if [ "$APPROVED_SHA" != "$local_sha" ]; then
+    echo "❌ No fresh push approval on record for $local_sha -> $remote_ref." >&2
+    echo "   To approve manually: echo $local_sha > $MARKER" >&2
+    echo "   Emergency bypass (leaves a trace): git push --no-verify" >&2
+    BLOCKED=1
+  else
+    echo "✅ Push approval matches $local_sha -> $remote_ref."
+  fi
+done
+set +f
+[ "$BLOCKED" -ne 0 ] && exit 1
+if [ "$GATED" -eq 0 ]; then
+  echo "✅ No protected refs in this push — push-approval gate skipped."
+fi
+# One approval authorizes exactly ONE push: consume it. git has no post-push hook, so this
+# happens when the push is ATTEMPTED — including --dry-run and pushes the remote later rejects
+# (pre-push runs for both). That fails safe: the cost is a re-approval, never a reusable one.
+if [ "$MATCHED" -eq 1 ]; then
+  rm -f "$MARKER" 2>/dev/null || true  # under set -e a failed rm would exit before the message
+  if [ -e "$MARKER" ]; then
+    echo "❌ Could not delete $MARKER after use — fix permissions on .claude/ (an approval must not outlive its push)." >&2
+    exit 1
+  fi
+fi
+set -e
+
+# ── Local CI, slow checks (Agent Governance Kit) ──────────────────────────────
+# The *.slow.sh checks in .claude/ci-checks.d/ (coverage, UI/E2E) that pre-commit skips.
+# A feature-branch push stays cheap: the heavy checks run only when a protected ref (per
+# .claude/protected-branches) is among the refs being pushed. GATED comes from the push-approval
+# block above; if that block is absent it is unset and the heavy checks run (fail closed).
+if [ "${GATED-1}" != 0 ]; then
+  ./scripts/ci-local.sh --no-tests --with-slow || exit 1
+else
+  echo "Local CI: no protected ref in this push, running the fast checks only (slow checks run when you push a protected branch)."
+  ./scripts/ci-local.sh --no-tests || exit 1
+fi

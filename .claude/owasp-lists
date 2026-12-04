@@ -1,0 +1,2 @@
+# Which OWASP scorecards the reviewer must answer for a security-sensitive change: top10, api, llm (one per line).
+top10

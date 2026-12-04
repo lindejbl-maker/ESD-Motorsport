@@ -1,0 +1,13 @@
+26-trufflehog.slow.sh 7e7cd96bbebb1ccc48d977a8ec247503a7d3c4504bbc7d8d3517c0f45ad3eb9b trufflehog.slow.sh
+27-sast-plus.slow.sh c9033ee498b6e48716a585ca5674e75938220f416608b751c59d24904921f36f sast-plus.slow.sh
+28-security-scan.slow.sh 4580a626c0bb1a6844381f20838ad93d6456ff3361c3cdcd9e5cbb7edd92800c security-scan.slow.sh
+50-reviewer-canary.heavy.sh 706727423e6cf0d5d3dfa110241e13c2f7aceb72c40654b3985f40658fa16962 reviewer-canary.heavy.sh
+51-canary-fresh.slow.sh 22184ca6a1c8a38b67c53b48b53868d3cf892b4d33087915e3a16f0430c0e30b canary-fresh.slow.sh
+@canary
+@commit-msg
+@density
+@diff-tests
+@pii
+@secrets-plus
+@security
+@slow-gate

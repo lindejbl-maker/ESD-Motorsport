@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# Code-review marker (Agent Governance Kit) is ONE-SHOT: it authorizes exactly the commit it
+# was written for. git runs this only after a commit succeeded, so a failed commit leaves the
+# marker in place; pre-commit has already checked it by now, so deleting here breaks nothing.
+rm -f .claude/.review-pass .claude/.review-pass.proof
+[ ! -e .claude/.review-pass ] || echo "⚠️  Could not delete .claude/.review-pass — remove it by hand." >&2

@@ -1,0 +1,3 @@
+# Present = a pull request may not be merged until the slow checks (coverage, audits, e2e ...) have passed on its head:
+# check the PR branch out and run scripts/ci-local.sh --with-slow, which records the commit in .claude/.slow-pass. Remove this file to turn it off
+# (editing it asks the user). Worth having when no hosted CI runs scripts/ci-local.sh.

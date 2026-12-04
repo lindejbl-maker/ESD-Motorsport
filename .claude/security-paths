@@ -1,0 +1,11 @@
+# One extended regex per line, matched (case-insensitively) against the path of each staged file.
+# A change touching any of these needs the security review and a SECURITY-VERDICT line (see SECURITY_STANDARD.md).
+# Edit for this project; editing this file asks the user.
+(^|/)(auth|authn|authz|login|logout|session|sessions|oauth|oidc|saml|sso|jwt|token|tokens|password|passwords|credential|credentials|permission|permissions|acl|rbac|policy|policies|crypto|encrypt|encryption|secret|secrets)([/._-]|$)
+(^|/)(middleware|security|csrf|cors)([/._-]|$)
+\.(tf|tfvars|bicep)$
+(^|/)(Dockerfile[^/]*|docker-compose[^/]*\.ya?ml)$
+(^|/)\.github/workflows/
+(^|/)(migrations?|db/migrate)/
+(^|/)(package\.json|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|requirements[^/]*\.txt|poetry\.lock|go\.(mod|sum)|Cargo\.(toml|lock))$
+(^|/)(\.env[^/]*|[^/]*\.pem|[^/]*\.key)$

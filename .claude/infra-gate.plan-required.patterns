@@ -1,0 +1,10 @@
+# Commands that skip interactive plan/diff display — these need a plan-review
+# marker IN ADDITION TO the apply-confirmation marker in infra-gate.patterns.
+# Bare `terraform apply` (no auto-approve flag) is NOT here —
+# the tool itself forces a human to see the plan via its own prompt.
+# Trimmed for THIS project (GCP). Every pattern here must also match in infra-gate.patterns
+# (that file is consulted first; a command listed only here is never gated).
+
+\bterraform\s+(-\S+\s+)*(apply|destroy)\b.*-auto-approve\b
+\btofu\s+(-\S+\s+)*(apply|destroy)\b.*-auto-approve\b
+\bpulumi\b.*\b(up|destroy)\b.*(--yes|-y)\b

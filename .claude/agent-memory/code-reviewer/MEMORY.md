@@ -1,0 +1,1 @@
+- [ESD Motorsport context](project_esd_motorsport_context.md) — static GCP site + Kit 2.26.1; recurring infra-gate regex gaps and .gitignore checks

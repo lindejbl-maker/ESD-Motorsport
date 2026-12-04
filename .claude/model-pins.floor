@@ -1,0 +1,5 @@
+# Oldest model versions this project accepts. A RATCHET: raise when a newer model
+# ships (and bump .claude/agents/code-reviewer.md + the CLAUDE.md topology section
+# in the same change); never lower without a comment explaining why.
+opus 5.5
+sonnet 5.5
