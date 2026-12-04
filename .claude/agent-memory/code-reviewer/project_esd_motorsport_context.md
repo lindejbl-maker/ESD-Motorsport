@@ -7,7 +7,8 @@ metadata:
 
 ESD Motorsport is a static marketing site (index.html, styles.css, script.js, assets/) with no package.json, no tests and no
 backend. It deploys to GCP (no deploy config in repo as of 2026-12-04; likely GCS bucket or Firebase Hosting). AI Governance
-Kit 2.26.1 was installed on branch agent/install-governance-kit (reviewed twice 2026-12-04, both PASS with Warnings).
+Kit 2.26.1 was installed on 2026-12-04 and merged to main via PR #1 (merge commit 4d57bec, branch since deleted); its
+commits each passed review, with Warnings fixed or logged in .claude/defects.jsonl.
 Kit scripts are vendor files (doctor reports no drift); project-specific review surface is .gitignore, .claude/.kit-decisions,
 .claude/infra-gate*.patterns, .claude/defect-density.config.json, .claude/kloc-extensions, .claude/settings.json, CLAUDE.md.
 
@@ -20,5 +21,7 @@ leading global flags (`gcloud --project=x ...`, `bq --location=EU rm`, `kubectl 
 non-delete destructive verbs (`destroy`, `disable`, `gsutil iam ch allUsers`, `gsutil lifecycle set`), and COMMAND ALIASES
 (gsutil rm = del/delete/remove; gsutil rb = rmdir/deletebucket/removebucket(s)). Every line must use `\btool\b.*`, not
 `\btool\s+sub` (round 2 still had `\bgcloud\s+storage\b`). Patterns are matched with `grep -qiE` on the command (plus a
-quote-stripped copy). For .gitignore, rlog rotates `.claude/.recorder.log` to `.recorder.log.1`. count-kloc.sh walks the
-whole repo incl. `.claude/`, so with html in kloc-extensions a generated `.claude/dashboard/index.html` gets counted.
+quote-stripped copy). For .gitignore, rlog rotates `.claude/.recorder.log` to `.recorder.log.1` (keep both the plain and the
+`*` line: the Kit's doctor requires the plain one). scripts/count-kloc.sh is a locally OWNED copy (see .claude/kit-local-owned)
+that excludes `.claude` (cloc `--exclude-dir` and the `find` fallback), so the generated dashboard page and the per-agent
+worktrees under `.claude/worktrees/` are not counted even though html and css are in kloc-extensions.
