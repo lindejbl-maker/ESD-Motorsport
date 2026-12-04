@@ -128,7 +128,7 @@ updateStripBtns();
 window.addEventListener('load', updateStripBtns);
 
 // Booking form: builds a WhatsApp message from the form and opens WhatsApp to send it to Ethan
-const WHATSAPP_NUMBER = '27824462747';
+const WHATSAPP_NUMBER = '27817944322';
 const form = document.getElementById('contact-form');
 const status = form.querySelector('.form-status');
 function setError(input, msg) {
