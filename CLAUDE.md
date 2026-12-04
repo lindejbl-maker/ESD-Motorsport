@@ -16,10 +16,28 @@ permissions, migrations, infrastructure, CI workflows, dependency manifests, key
 ## Agent Topology — models
 
 - **Main agent: Opus 5.5.** Drives the session (set via `/model`).
-- **Dev subagents: Sonnet 5.5, max 2 concurrent.** Spawn with `model: sonnet`
-  explicitly — they otherwise inherit the main model.
-- **Code reviewer: a SEPARATE Opus 5.5 agent** — `.claude/agents/code-reviewer.md`
-  (pinned `model: claude-opus-5-5`). It is not one of the two dev subagents.
+- **Dev subagents: Sonnet 5.5, max 10 concurrent.** Spawn with `model: sonnet`
+  explicitly — they otherwise inherit the main model. Give each one its own git
+  worktree (`isolation: "worktree"`), so no two agents share a working tree or index.
+  Hand out disjoint files: two writers never touch the same files. The limit is
+  this instruction, not a harness setting; nothing enforces it.
+- **Code reviewers: two SEPARATE Opus 5.5 agents, max 2 concurrent** — both are
+  `.claude/agents/code-reviewer.md` (pinned `model: claude-opus-5-5`), never a
+  differently named agent, because the review recorder only fires for that agent type.
+  Neither is one of the ten dev subagents.
+- **Worktree agents do not commit.** Every Kit hook runs against `$CLAUDE_PROJECT_DIR`,
+  the main working tree: the reviewer is only ever given the main tree's staged diff, and
+  the review marker is only recorded for it. So a dev subagent works and tests in its
+  worktree, then its change is brought into the main working tree (cherry-pick or
+  merge), staged there, reviewed by `code-reviewer`, and committed from the main tree.
+  A commit made inside a worktree is blocked by that worktree's own pre-commit hook; do
+  not work around it (a human can record a review there with
+  `scripts/record-review.sh --by-human`).
+- **Two reviewers share one marker, and the last one to finish wins.** If either returns
+  FAIL, fix the findings and re-run both before committing: a later PASS must not hide an
+  earlier FAIL. Run the two reviews one after the other when the marker matters, and
+  use the second reviewer as a second pass on a security-sensitive diff, not to
+  review different diffs at the same time.
 - **Never set `CLAUDE_CODE_SUBAGENT_MODEL` (or `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`).**
   Per the Claude Code subagent docs, `_FORCE=1` overrides every subagent's
   frontmatter — including the reviewer's Opus pin — and the plain variable

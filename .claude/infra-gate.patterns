@@ -23,6 +23,10 @@
 # GCP: Cloud Storage via gsutil (rm/rb and their aliases, rsync with -d in any flag bundle, lifecycle rules, ACL/IAM changes that can make a bucket public)
 \bgsutil\b.*\b(rm|rb|del|delete|remove|rmdir|deletebucket|removebucket|removebuckets)\b
 \bgsutil\b.*\blifecycle\s+set\b
+\bgsutil\b.*\b(mv|move|ren|rename)\b
+\bgcloud\b.*\bstorage\b.*\bmv\b
+\bgcloud\b.*\bstorage\b.*\bupdate\b.*--(no-versioning|clear-lifecycle|predefined-(default-object-)?acl|add-acl-grant|clear-soft-delete)
+\bgsutil\b.*\bversioning\s+set\s+off\b
 \bgsutil\b.*\brsync\b.*\s-[A-Za-z]*d
 \bgsutil\b.*\b(iam|acl|defacl)\s+(ch|set)\b
 
@@ -31,7 +35,10 @@
 \bbq\b.*\bquery\b.*\b(drop|delete|truncate)\b
 
 # Firebase (Google)
-\bfirebase\b.*\b(deploy|hosting:disable|projects:delete)\b
+\bfirebase\b.*\b(deploy|hosting:disable|hosting:clone)\b
+\bfirebase\b.*:(delete|destroy|prune|uninstall|rollback)\b
+\bfirebase\b.*\bdataconnect:sql:migrate\b
+\bfirebase\b.*\bdatabase:(remove|set|update|push)\b
 
 # Kubernetes (GKE) and Helm — deletes anywhere (the current context may be production); applies/installs against prod
 \bkubectl\b.*\bdelete\b

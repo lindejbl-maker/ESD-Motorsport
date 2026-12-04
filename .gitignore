@@ -1,6 +1,7 @@
 .DS_Store
 # Kit config under .claude/ is tracked; only machine-local settings stay out
 .claude/settings.local.json
+.claude/worktrees/
 
 # Agent Governance Kit — code-review marker
 .claude/.review-pass
