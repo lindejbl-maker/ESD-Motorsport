@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Commit-message convention (Agent Governance Kit)
+[ -x scripts/check-commit-msg.sh ] || { echo "commit-msg: scripts/check-commit-msg.sh is missing" >&2; exit 1; }
+./scripts/check-commit-msg.sh "$1" || exit 1

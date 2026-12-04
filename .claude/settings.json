@@ -1,0 +1,92 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$CLAUDE_PROJECT_DIR/scripts/require-review.sh\" ] || { echo \"Blocked: CLAUDE_PROJECT_DIR is unset or does not contain an executable scripts/require-review.sh — gate cannot run.\" >&2; exit 2; }; cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/require-review.sh"
+          },
+          {
+            "type": "command",
+            "command": "[ -x \"$CLAUDE_PROJECT_DIR/scripts/guard-review-marker.sh\" ] || { echo \"Blocked: CLAUDE_PROJECT_DIR is unset or does not contain an executable scripts/guard-review-marker.sh — guard cannot run.\" >&2; exit 2; }; cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/guard-review-marker.sh"
+          },
+          {
+            "type": "command",
+            "command": "[ -x \"$CLAUDE_PROJECT_DIR/scripts/require-release-density.sh\" ] || { echo \"Blocked: CLAUDE_PROJECT_DIR is unset or does not contain an executable scripts/require-release-density.sh — gate cannot run.\" >&2; exit 2; }; cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/require-release-density.sh"
+          },
+          {
+            "type": "command",
+            "command": "[ -x \"$CLAUDE_PROJECT_DIR/scripts/require-trend-audit.sh\" ] || { echo \"Blocked: CLAUDE_PROJECT_DIR is unset or does not contain an executable scripts/require-trend-audit.sh — gate cannot run.\" >&2; exit 2; }; cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/require-trend-audit.sh"
+          },
+          {
+            "type": "command",
+            "command": "[ -x \"$CLAUDE_PROJECT_DIR/scripts/require-push-approval.sh\" ] || { echo \"Blocked: CLAUDE_PROJECT_DIR is unset or does not contain an executable scripts/require-push-approval.sh — gate cannot run.\" >&2; exit 2; }; cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/require-push-approval.sh"
+          },
+          {
+            "type": "command",
+            "command": "[ -x \"$CLAUDE_PROJECT_DIR/scripts/require-merge-approval.sh\" ] || { echo \"Blocked: CLAUDE_PROJECT_DIR is unset or does not contain an executable scripts/require-merge-approval.sh — gate cannot run.\" >&2; exit 2; }; cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/require-merge-approval.sh"
+          },
+          {
+            "type": "command",
+            "command": "[ -x \"$CLAUDE_PROJECT_DIR/scripts/require-infra-approval.sh\" ] || { echo \"Blocked: CLAUDE_PROJECT_DIR is unset or does not contain an executable scripts/require-infra-approval.sh — gate cannot run.\" >&2; exit 2; }; cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/require-infra-approval.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$CLAUDE_PROJECT_DIR/scripts/guard-review-marker.sh\" ] || { echo \"Blocked: CLAUDE_PROJECT_DIR is unset or does not contain an executable scripts/guard-review-marker.sh — guard cannot run.\" >&2; exit 2; }; cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/guard-review-marker.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v jq >/dev/null 2>&1 || exit 0; [ -x \"$CLAUDE_PROJECT_DIR/scripts/guard-review-marker.sh\" ] || exit 0; cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/guard-review-marker.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$CLAUDE_PROJECT_DIR/scripts/prepare-review.sh\" ] || exit 0; cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/prepare-review.sh --hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/lint-and-test.sh"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "code-reviewer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/record-review.sh"
+          },
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/record-pr-review.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

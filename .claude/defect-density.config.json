@@ -1,0 +1,5 @@
+{
+  "thresholdPerKloc": 2.0,
+  "windowDays": 90,
+  "comment": "Starting ratchet, 2026-12-04. No defect history exists (2 commits, no fix: commits), so the default 0.0 would block the first release on the first logged field defect. KLOC counts js,html,css (.claude/kloc-extensions), ~0.787 KLOC, so one defect is ~1.27/KLOC and two are ~2.54: 2.0 tolerates one and blocks a second. Lower as the codebase matures; never raise without a comment."
+}

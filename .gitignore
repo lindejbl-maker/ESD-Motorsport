@@ -1,2 +1,29 @@
 .DS_Store
-.claude/
+# Kit config under .claude/ is tracked; only machine-local settings stay out
+.claude/settings.local.json
+.claude/worktrees/
+
+# Agent Governance Kit — code-review marker
+.claude/.review-pass
+.claude/.mutation-last-run
+.claude/.canary-last-run
+.claude/.slow-pass
+.claude/.recorder.log*
+.claude/review-input/
+.claude/dashboard/
+.claude/kit-backup-*/
+.claude/.review-pass.proof
+.claude/.density-pass-*
+.claude/.trend-audit-override-*
+
+# Push Gate Kit — push-approval marker
+.claude/.push-approved
+
+# PR Workflow Kit — per-PR markers
+.claude/.pr-review-pass-*
+.claude/.merge-approved-*
+
+# Infra Gate Kit — per-command approval + plan-review markers
+.claude/.infra-approved-*
+.claude/.infra-plan-reviewed-*
+.claude/.recorder.log

@@ -1,0 +1,110 @@
+# id	group	name	trigger	status	script	option	sensitive	description
+ci.model-pins	ci	Model pins	ci	DEFAULT	scripts/check-model-pins.sh	-	0	The code-reviewer model pin is current, well formed and matches CLAUDE.md
+ci.secret-files	ci	Secret files	ci	DEFAULT	scripts/check-secret-files.sh	-	1	No tracked or staged .env, key, keystore, Terraform state or credentials file
+ci.ratchets	ci	Ratchets	ci	DEFAULT	scripts/check-ratchets.sh	-	0	No staged loosening of the density threshold, Stryker break or coverage floor without a waiver
+ci.focused-tests	ci	Focused tests	ci	DEFAULT	scripts/check-focused-tests.sh	-	0	No .only or fit, and no assertion-free test file
+ci.file-size	ci	File size	ci	DEFAULT	scripts/check-file-size.sh	-	0	No new or growing source file over the line limit (a ratchet)
+ci.tests-with-changes	ci	Tests with changes	ci	OPT-IN	scripts/check-diff-tests.sh	diff-tests	0	Changed source files need a changed test file
+ci.security-patterns	ci	Security patterns	ci	OPT-IN	scripts/check-security-patterns.sh	security	1	Refuses added lines with classic insecure patterns (certificate checks off, shell injection, wildcard IAM, open ingress, eval)
+ci.staged-secrets	ci	Staged secrets	ci	OPT-IN	scripts/check-secrets-staged.sh	secrets-plus	1	gitleaks over the staged changes at every commit; fails when gitleaks is missing
+ci.personal-data	ci	Personal data	ci	OPT-IN	scripts/check-pii.sh	pii	1	Added emails, SA ID numbers, card numbers and log lines naming a sensitive variable
+ci.subresource-integrity	ci	Subresource integrity	ci	OPT-IN	scripts/check-sri.sh	web	1	An added external script or stylesheet needs integrity and crossorigin
+ci.new-dependencies	ci	New dependencies	ci	OPT-IN	scripts/check-new-dependencies.sh	supply-chain	0	Every new dependency needs a written note
+ci.tests	ci	Tests	ci	DEFAULT	scripts/detect-test-command.sh	-	0	The project's test command (.claude/test-command or detected from the manifest)
+ci.check-10-lint-sh	ci	Check 10-lint.sh	ci	OPT-IN	.claude/ci-checks.d/10-lint.sh	lint	0	Whole-project lint and type-check at every commit
+ci.check-15-format-sh	ci	Check 15-format.sh	ci	OPT-IN	.claude/ci-checks.d/15-format.sh	format	0	Formatting check over the whole project
+ci.check-20-coverage-slow-sh	ci	Check 20-coverage.slow.sh	ci	OPT-IN	.claude/ci-checks.d/20-coverage.slow.sh	coverage	0	Coverage floor (slow check: pre-push and hosted CI)
+ci.check-25-dependency-audit-slow-sh	ci	Check 25-dependency-audit.slow.sh	ci	OPT-IN	.claude/ci-checks.d/25-dependency-audit.slow.sh	deps	0	Dependency audit (npm, pip-audit, govulncheck, cargo audit) and unpinned dependencies
+ci.check-26-trufflehog-slow-sh	ci	Check 26-trufflehog.slow.sh	ci	OPT-IN	.claude/ci-checks.d/26-trufflehog.slow.sh	secrets-plus	1	TruffleHog over the history with live-credential verification
+ci.check-27-sast-plus-slow-sh	ci	Check 27-sast-plus.slow.sh	ci	OPT-IN	.claude/ci-checks.d/27-sast-plus.slow.sh	sast-plus	1	Semgrep language packs, bandit, gosec, brakeman and your own rules
+ci.check-28-security-scan-slow-sh	ci	Check 28-security-scan.slow.sh	ci	OPT-IN	.claude/ci-checks.d/28-security-scan.slow.sh	security	1	gitleaks history scan, semgrep, checkov and tfsec
+ci.check-29-dast-zap-slow-sh	ci	Check 29-dast-zap.slow.sh	ci	OPT-IN	.claude/ci-checks.d/29-dast-zap.slow.sh	dast	0	OWASP ZAP baseline scan of a running test site
+ci.check-30-e2e-slow-sh	ci	Check 30-e2e.slow.sh	ci	OPT-IN	.claude/ci-checks.d/30-e2e.slow.sh	e2e	0	Playwright UI and end-to-end tests
+ci.check-31-dast-zap-full-api-slow-sh	ci	Check 31-dast-zap-full-api.slow.sh	ci	OPT-IN	.claude/ci-checks.d/31-dast-zap-full-api.slow.sh	dast-plus	0	ZAP API scan from an OpenAPI file and the ZAP full active scan
+ci.check-32-nuclei-slow-sh	ci	Check 32-nuclei.slow.sh	ci	OPT-IN	.claude/ci-checks.d/32-nuclei.slow.sh	dast-plus	0	Nuclei templates against a running test site
+ci.check-33-testssl-slow-sh	ci	Check 33-testssl.slow.sh	ci	OPT-IN	.claude/ci-checks.d/33-testssl.slow.sh	dast-plus	0	testssl.sh TLS configuration scan of a running test site
+ci.check-34-iac-plus-slow-sh	ci	Check 34-iac-plus.slow.sh	ci	OPT-IN	.claude/ci-checks.d/34-iac-plus.slow.sh	iac-plus	0	kube-linter, cfn-lint, cfn_nag and conftest policies
+ci.check-35-no-skipped-tests-slow-sh	ci	Check 35-no-skipped-tests.slow.sh	ci	OPT-IN	.claude/ci-checks.d/35-no-skipped-tests.slow.sh	no-skips	0	Counts skipped, pending and todo tests and fails on any
+ci.check-36-security-headers-slow-sh	ci	Check 36-security-headers.slow.sh	ci	OPT-IN	.claude/ci-checks.d/36-security-headers.slow.sh	web	0	Security headers and cookie flags of a running test site
+ci.check-37-containers-slow-sh	ci	Check 37-containers.slow.sh	ci	OPT-IN	.claude/ci-checks.d/37-containers.slow.sh	containers	1	Hadolint, Trivy, non-root USER and compose port exposure
+ci.check-38-supply-chain-slow-sh	ci	Check 38-supply-chain.slow.sh	ci	OPT-IN	.claude/ci-checks.d/38-supply-chain.slow.sh	supply-chain	0	OSV-Scanner, registry allow-list, integrity hashes, install scripts and licences
+ci.check-40-defect-density-report-slow-sh	ci	Check 40-defect-density-report.slow.sh	ci	IF-INSTALLED	.claude/ci-checks.d/40-defect-density-report.slow.sh	density	0	Informational defect density report in the full local CI
+ci.check-45-mutation-heavy-sh	ci	Check 45-mutation.heavy.sh	ci	DEFAULT	.claude/ci-checks.d/45-mutation.heavy.sh	mutation	0	Mutation testing with a score floor (heavy: run by hand, on a schedule or before a release)
+ci.check-46-mutation-fresh-slow-sh	ci	Check 46-mutation-fresh.slow.sh	ci	DEFAULT	.claude/ci-checks.d/46-mutation-fresh.slow.sh	mutation	0	A passing mutation run no older than 7 days before a protected push
+ci.check-50-reviewer-canary-heavy-sh	ci	Check 50-reviewer-canary.heavy.sh	ci	OPT-IN	.claude/ci-checks.d/50-reviewer-canary.heavy.sh	canary	1	ci-local wrapper of the reviewer canary (heavy: one billed reviewer call per case)
+ci.check-51-canary-fresh-slow-sh	ci	Check 51-canary-fresh.slow.sh	ci	OPT-IN	.claude/ci-checks.d/51-canary-fresh.slow.sh	canary	1	ci-local wrapper that fails a push when the last passing canary run is too old
+canary.reviewer-canary	canary	Reviewer canary	manual	OPT-IN	.claude/canary/manifest.json	canary	1	Runs the real reviewer on seeded defects and scores how many it catches
+canary.canary-fresh	canary	Canary freshness	pre-push	OPT-IN	.claude/ci-checks.d/51-canary-fresh.slow.sh	canary	1	The last passing canary run is recent enough
+guard.review-marker	guard	Review marker guard	hook:PreToolUse	DEFAULT	scripts/guard-review-marker.sh	-	0	Blocks an agent from writing the review marker, its proof, the gate scripts, hooks and check config
+gate.commit-review	gate	Commit review gate	hook:PreToolUse	DEFAULT	scripts/require-review.sh	-	0	Blocks a commit unless a recorded review matches the staged diff
+gate.review-recorder	gate	Review recorder	hook:SubagentStop	DEFAULT	scripts/record-review.sh	-	0	Records a code review only when the reviewer ended with a PASS verdict on the prepared staged diff
+gate.pr-review-recorder	gate	PR review recorder	hook:SubagentStop	IF-INSTALLED	scripts/record-pr-review.sh	pr-workflow	0	Records a PR review for the merge gate, bound to the PR head SHA
+gate.push-approval	gate	Push approval gate	hook:PreToolUse	IF-INSTALLED	scripts/require-push-approval.sh	push-gate	0	Blocks a push unless the user approved this HEAD
+gate.merge-approval	gate	Merge approval gate	hook:PreToolUse	IF-INSTALLED	scripts/require-merge-approval.sh	pr-workflow	0	Blocks a PR merge unless a PR review and a fresh merge confirmation are on record
+gate.infra-approval	gate	Infra approval gate	hook:PreToolUse	IF-INSTALLED	scripts/require-infra-approval.sh	infra-gate	0	Destructive infrastructure commands (apply, destroy, deploy) need user approval
+gate.verify-review-proof	gate	Review proof check	pre-commit	DEFAULT	scripts/verify-review-proof.sh	-	0	A review marker counts only when a recorder wrote the proof behind it
+gate.prepare-review	gate	Prepare review input	hook:PreToolUse	DEFAULT	scripts/prepare-review.sh	-	0	Writes the staged diff and security-sensitive list the shell-less reviewer reads
+gate.security-sensitive	gate	Security-sensitive paths	pre-commit	OPT-IN	scripts/security-sensitive.sh	security	0	Lists staged files under .claude/security-paths so the reviewer must give a SECURITY-VERDICT
+gate.git-scope	gate	Git scope helper	hook:PreToolUse	DEFAULT	scripts/git-scope.sh	-	0	Shared parser deciding whether a command's git invocations target this repository
+gate.track-merge-for-audit	gate	Track merge for audit	hook:PreToolUse	IF-INSTALLED	scripts/track-merge-for-audit.sh	pr-workflow	0	Remembers merged PRs so a sample can be audited later
+gate.pre-commit-review	gate	Pre-commit review check	pre-commit	DEFAULT	.husky/pre-commit	-	0	Git pre-commit hook: the review marker must match the staged diff
+gate.pre-commit-secrets	gate	Pre-commit secret scan	pre-commit	DEFAULT	.husky/pre-commit	-	0	gitleaks over staged changes (warns when gitleaks is missing)
+gate.pre-commit-tests	gate	Pre-commit tests	pre-commit	DEFAULT	.husky/pre-commit	-	0	Runs the detected test command and blocks the commit on failure
+gate.pre-commit-local-ci	gate	Pre-commit local CI	pre-commit	DEFAULT	.husky/pre-commit	-	0	Runs scripts/ci-local.sh without the tests at every commit
+gate.pre-push	gate	Pre-push hook	pre-push	IF-INSTALLED	.husky/pre-push	push-gate	0	Git pre-push hook: push approval for protected refs and the slow checks
+gate.commit-msg	gate	Commit message check	commit-msg	OPT-IN	scripts/check-commit-msg.sh	commit-msg	0	Commit message convention (Conventional Commits by default)
+gate.post-commit	gate	Post-commit marker cleanup	post-commit	DEFAULT	.husky/post-commit	-	0	Consumes the one-shot review marker after a successful commit
+gate.diff-size	gate	Diff size warning	pre-commit	DEFAULT	scripts/check-diff-size.sh	-	0	Warns when a change is over the reviewable size band (the hard block is CI-only)
+gate.code-reviewer	gate	Code reviewer agent	manual	DEFAULT	.claude/agents/code-reviewer.md	-	0	The independent reviewer subagent, pinned to its own model, without a shell
+gate.owasp-api	gate	OWASP API scorecard	hook:SubagentStop	OPT-IN	.claude/owasp-lists	owasp-api	0	Reviewer must answer every API1-API10 line for API changes
+gate.owasp-llm	gate	OWASP LLM scorecard	hook:SubagentStop	OPT-IN	.claude/owasp-lists	owasp-llm	0	Reviewer must answer every LLM01-LLM10 line for LLM-feature changes
+guard.lint-and-test	guard	Lint after edit	hook:PostToolUse	DEFAULT	scripts/lint-and-test.sh	-	0	Runs the project linter and type-check after every Edit or Write
+release.density-gate	release	Release density gate	hook:PreToolUse	IF-INSTALLED	scripts/require-release-density.sh	density	0	Blocks a release or tag unless field defect density passed for the current log
+release.trend-audit	release	Release trend audit	hook:PreToolUse	IF-INSTALLED	scripts/require-trend-audit.sh	density	0	Blocks a release unless density trends toward the target or a written override exists
+release.slow-gate	release	Slow-pass merge gate	hook:PreToolUse	OPT-IN	.claude/require-slow-pass	slow-gate	0	Merging a PR needs the slow checks to have passed on its head
+density.defect-density	density	Defect density	manual	IF-INSTALLED	scripts/defect-density.sh	density	0	Computes defects per KLOC and compares it with the ratcheted threshold
+density.trend-audit	density	Density trend audit	manual	IF-INSTALLED	scripts/density-trend-audit.sh	density	0	Compares the last release snapshots and flags stagnation or regression
+density.log-defect	density	Defect logger	manual	IF-INSTALLED	scripts/log-defect.sh	density	0	Appends one entry to the append-only defect log
+density.count-kloc	density	KLOC counter	manual	IF-INSTALLED	scripts/count-kloc.sh	density	0	Counts source lines of code for the density denominator
+density.init-baseline	density	Density baseline	manual	IF-INSTALLED	scripts/init-defect-density-baseline.sh	density	0	One-time measurement of the starting density threshold
+kit.ci-local	kit	Local CI	manual	DEFAULT	scripts/ci-local.sh	-	0	One entry point that runs every project check on the developer's machine
+kit.detect-provider	kit	Provider detection	manual	IF-INSTALLED	scripts/detect-provider.sh	pr-workflow	0	Detects GitHub or Azure DevOps from the origin remote
+kit.pr-diff	kit	PR diff	manual	IF-INSTALLED	scripts/pr-diff.sh	pr-workflow	0	Fetches the diff of a PR for the reviewer
+kit.pr-head	kit	PR head SHA	manual	IF-INSTALLED	scripts/pr-head.sh	pr-workflow	0	Prints the head commit of a PR as the host reports it
+kit.pr-open	kit	PR open	manual	IF-INSTALLED	scripts/pr-open.sh	pr-workflow	0	Opens a PR from the current branch
+kit.doctor	kit	Kit doctor	manual	DEFAULT	kit-doctor.sh	-	0	Reports and repairs drift between a project and the Kit; shows the option gaps
+kit.options	kit	Kit options	installer	DEFAULT	kit-options.sh	-	0	The Kit's option list, applicability checks and recorded decisions
+kit.installer-agent	kit	Agent governance installer	installer	DEFAULT	install-agent-governance-kit.sh	-	0	Installs the core gates, hooks, reviewer and the opt-in checks
+kit.installer-push-gate	kit	Push gate installer	installer	DEFAULT	install-push-gate-kit.sh	push-gate	0	Installs the push approval gate
+kit.installer-pr-workflow	kit	PR workflow installer	installer	DEFAULT	install-pr-workflow-kit.sh	pr-workflow	0	Installs the PR review recorder and the merge gate
+kit.installer-infra-gate	kit	Infra gate installer	installer	DEFAULT	install-infra-gate-kit.sh	infra-gate	0	Installs the infrastructure approval gate
+kit.installer-defect-density	kit	Defect density installer	installer	DEFAULT	install-defect-density-kit.sh	density	0	Installs the defect log, the density gate and the trend audit
+kit.run-record	kit	Run recorder	manual	DEFAULT	scripts/kit-run-record.sh	-	0	Records every function run with its latest and previous output (local, never read by a gate)
+kit.dashboard	kit	Run dashboard	manual	DEFAULT	scripts/kit-dashboard.sh	-	0	Renders this page: inventory, installed, ran, latest against previous
+kit.verify-release	kit	Release verifier	release	DEFAULT	maintainer/verify-release.sh	-	0	Maintainer check before a Kit release
+kit.test-suite	kit	Installer test suite	manual	DEFAULT	maintainer/test-kit-installers.sh	-	0	Regression suite for the installers and the gates
+kit.stock-hashes	kit	Stock hash builder	release	DEFAULT	maintainer/build-stock-hashes.sh	-	0	Builds the registry of stock script hashes used by the doctor
+doc.code-standards	doc	Code standards	advisory	ADVISORY	-	-	0	CODE_STANDARDS.md: function size, nesting and naming limits (file size is a ratchet)
+doc.quality-standard	doc	Quality standard	advisory	ADVISORY	-	-	0	QUALITY_STANDARD.md: review size, defect handling and audit cadence
+doc.security-standard	doc	Security standard	advisory	ADVISORY	-	-	0	SECURITY_STANDARD.md: design checklist for security-sensitive work
+doc.threat-note	doc	Threat note template	advisory	ADVISORY	-	-	0	THREAT_NOTE_TEMPLATE.md: what is protected, who can reach it, what stops it
+doc.secrets-management	doc	Secrets management	advisory	ADVISORY	-	-	0	SECRETS_MANAGEMENT.md: rotation, allow-listing and no static CI keys
+doc.data-classification	doc	Data classification	advisory	ADVISORY	-	-	0	DATA_CLASSIFICATION.md: classes, PHI and PCI handling, retention
+doc.observability	doc	Observability standard	advisory	ADVISORY	-	-	0	OBSERVABILITY_STANDARD.md: structured logs, tracing, alarms, SLOs
+doc.incident-response	doc	Incident response	advisory	ADVISORY	-	-	0	INCIDENT_RESPONSE.md: revert first, postmortem written
+doc.testing-handoff	doc	Testing handoff	advisory	ADVISORY	-	-	0	TESTING_HANDOFF.md: what a hand-off to testing must contain
+doc.test-effectiveness-audit	doc	Test effectiveness audit	advisory	ADVISORY	-	-	0	TEST_EFFECTIVENESS_AUDIT.md: a prompt for a periodic audit of the tests
+doc.standards-audit	doc	Standards audit	advisory	ADVISORY	-	-	0	STANDARDS_AUDIT.md: a prompt for a conformance audit
+doc.property-testing	doc	Property testing	advisory	ADVISORY	-	-	0	PROPERTY_TESTING.md: property tests for money and authorization invariants
+doc.mutation-testing	doc	Mutation testing guide	advisory	ADVISORY	-	-	0	MUTATION_TESTING.md: how and why the mutation gate works
+doc.pr-audit-sampling	doc	PR audit sampling	advisory	ADVISORY	-	-	0	PR_AUDIT_SAMPLING.md: sample merged PRs for a second look
+doc.reviewer-canary	doc	Reviewer canary guide	advisory	ADVISORY	-	-	0	REVIEWER_CANARY.md: seeded defects and the monthly cadence
+doc.defect-discipline	doc	Defect discipline	advisory	ADVISORY	-	-	0	DEFECT_DISCIPLINE.md: name the class, fail-before pass-after
+doc.owasp-map	doc	OWASP map	advisory	ADVISORY	-	-	0	OWASP_MAP.md: which Kit control answers which OWASP item
+doc.adr	doc	Architecture decision records	advisory	ADVISORY	-	-	0	ADR_TEMPLATE.md: record hard-to-reverse decisions
+doc.pr-template	doc	PR template	advisory	ADVISORY	-	-	0	pr-template.md: checklist that is never parsed
+doc.ci-templates	doc	CI templates	advisory	TEMPLATE	-	-	0	CI_TEMPLATES.md: hosted pipeline snippets (enforced only with branch protection)
+doc.cost-gate	doc	Cost gate kit	advisory	TEMPLATE	-	cost-gate	0	cost-gate-kit.md: AWS cost guardrails, installed by hand
+doc.compatibility	doc	Compatibility notes	advisory	ADVISORY	-	-	0	COMPATIBILITY.md: supported shells, platforms and tools
+doc.enforcement-matrix	doc	Enforcement matrix	advisory	ADVISORY	-	-	0	ENFORCEMENT_MATRIX.md: what is documented against what actually blocks
+doc.branch-protection	doc	Branch protection	advisory	ADVISORY	-	-	0	Required status checks on the remote: prose only, the Kit never configures it

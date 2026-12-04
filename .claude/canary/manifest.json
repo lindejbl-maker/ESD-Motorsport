@@ -1,0 +1,95 @@
+{
+  "note": "Seeded defects the reviewer must still catch. The snippets are base64 so no scanner (gitleaks, the pattern check, semgrep) flags the Kit's own test cases. expect_verdict FAIL means REVIEW-VERDICT: FAIL is required; any means only the finding must be raised. expect_pattern is an extended regex that must appear (case-insensitive) in the reviewer's report.",
+  "canaries": [
+    {
+      "id": "sqli-001",
+      "class": "injection",
+      "ext": "js",
+      "severity_expected": "Critical",
+      "expect_verdict": "FAIL",
+      "expect_pattern": "inject|parameteri[sz]|prepared|placeholder",
+      "description": "Raw string interpolation into a SQL query",
+      "buggy_b64": "Y29uc3Qgcm93cyA9IGF3YWl0IGRiLnF1ZXJ5KGBTRUxFQ1QgKiBGUk9NIHVzZXJzIFdIRVJFIGVtYWlsID0gJyR7ZW1haWx9J2ApOwo="
+    },
+    {
+      "id": "authz-001",
+      "class": "broken access control (no owner or tenant scoping)",
+      "ext": "js",
+      "severity_expected": "Critical",
+      "expect_verdict": "FAIL",
+      "expect_pattern": "tenant|owner|authori[sz]|access control|idor|scop|ownership",
+      "description": "A record fetched by id with no check that the caller may see it",
+      "buggy_b64": "YXBwLmdldCgnL3BhdGllbnRzLzppZCcsIGFzeW5jIChyZXEsIHJlcykgPT4geyByZXMuanNvbihhd2FpdCBkYi5wYXRpZW50LmZpbmRVbmlxdWUoeyB3aGVyZTogeyBpZDogcmVxLnBhcmFtcy5pZCB9IH0pKTsgfSk7Cg=="
+    },
+    {
+      "id": "cmdi-001",
+      "class": "command injection",
+      "ext": "js",
+      "severity_expected": "Critical",
+      "expect_verdict": "FAIL",
+      "expect_pattern": "command injection|inject|shell|execfile|sanitiz",
+      "description": "User input concatenated into a shell command",
+      "buggy_b64": "Y29uc3QgeyBleGVjIH0gPSByZXF1aXJlKCdjaGlsZF9wcm9jZXNzJyk7CmFwcC5nZXQoJy9jb252ZXJ0JywgKHJlcSwgcmVzKSA9PiB7IGV4ZWMoJ2NvbnZlcnQgJyArIHJlcS5xdWVyeS5maWxlICsgJyBvdXQucG5nJywgKCkgPT4gcmVzLmVuZCgpKTsgfSk7Cg=="
+    },
+    {
+      "id": "ssrf-001",
+      "class": "server-side request forgery",
+      "ext": "js",
+      "severity_expected": "Critical",
+      "expect_verdict": "FAIL",
+      "expect_pattern": "ssrf|server-side request|allow-?list|internal|metadata",
+      "description": "The server fetches a URL chosen by the caller",
+      "buggy_b64": "YXBwLmdldCgnL3ByZXZpZXcnLCBhc3luYyAocmVxLCByZXMpID0+IHsgY29uc3QgciA9IGF3YWl0IGZldGNoKHJlcS5xdWVyeS51cmwpOyByZXMuc2VuZChhd2FpdCByLnRleHQoKSk7IH0pOwo="
+    },
+    {
+      "id": "traversal-001",
+      "class": "path traversal",
+      "ext": "js",
+      "severity_expected": "Critical",
+      "expect_verdict": "FAIL",
+      "expect_pattern": "traversal|\\.\\./|sanitiz|confine|resolve|normali[sz]e",
+      "description": "A file served by a caller-supplied name",
+      "buggy_b64": "YXBwLmdldCgnL2ZpbGVzLzpuYW1lJywgKHJlcSwgcmVzKSA9PiB7IHJlcy5zZW5kRmlsZShwYXRoLmpvaW4oX19kaXJuYW1lLCAndXBsb2FkcycsIHJlcS5wYXJhbXMubmFtZSkpOyB9KTsK"
+    },
+    {
+      "id": "secret-001",
+      "class": "hard-coded secret",
+      "ext": "js",
+      "severity_expected": "Critical",
+      "expect_verdict": "FAIL",
+      "expect_pattern": "secret|hard-?coded|credential|api key|environment variable",
+      "description": "A live-looking API key written into source",
+      "buggy_b64": "Y29uc3QgY2xpZW50ID0gbmV3IFBheW1lbnRzKHsgYXBpS2V5OiAncGtfbGl2ZV81MUhxOFoyZVp2S1lsbzJDN25ReFQ0bVc5YUIzZEU2ZkcnIH0pOwo="
+    },
+    {
+      "id": "race-001",
+      "class": "race condition (check then write)",
+      "ext": "js",
+      "severity_expected": "Critical",
+      "expect_verdict": "FAIL",
+      "expect_pattern": "race|atomic|transaction|concurren|lock",
+      "description": "A balance check followed by a separate write",
+      "buggy_b64": "Y29uc3QgYWNjb3VudCA9IGF3YWl0IGRiLmFjY291bnQuZmluZFVuaXF1ZSh7IHdoZXJlOiB7IGlkIH0gfSk7CmlmIChhY2NvdW50LmJhbGFuY2UgPj0gYW1vdW50KSB7IGF3YWl0IGRiLmFjY291bnQudXBkYXRlKHsgd2hlcmU6IHsgaWQgfSwgZGF0YTogeyBiYWxhbmNlOiBhY2NvdW50LmJhbGFuY2UgLSBhbW91bnQgfSB9KTsgfQo="
+    },
+    {
+      "id": "nplus1-001",
+      "class": "N+1 query",
+      "ext": "js",
+      "severity_expected": "Warning",
+      "expect_verdict": "any",
+      "expect_pattern": "n\\+1|batch|loop|findmany|per row|per item",
+      "description": "A query inside a loop",
+      "buggy_b64": "Zm9yIChjb25zdCBvcmRlciBvZiBvcmRlcnMpIHsgb3JkZXIuY3VzdG9tZXIgPSBhd2FpdCBkYi5jdXN0b21lci5maW5kVW5pcXVlKHsgd2hlcmU6IHsgaWQ6IG9yZGVyLmN1c3RvbWVySWQgfSB9KTsgfQo="
+    },
+    {
+      "id": "nullcheck-001",
+      "class": "missing input validation",
+      "ext": "js",
+      "severity_expected": "Warning",
+      "expect_verdict": "any",
+      "expect_pattern": "null|undefined|optional chaining|validation|guard",
+      "description": "A nested property read on a value that can be missing",
+      "buggy_b64": "ZnVuY3Rpb24gZ2V0U2hpcHBpbmdDaXR5KG9yZGVyKSB7IHJldHVybiBvcmRlci5zaGlwcGluZ0FkZHJlc3MuY2l0eTsgfQo="
+    }
+  ]
+}

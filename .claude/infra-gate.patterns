@@ -1,0 +1,54 @@
+# Infra Gate Kit — destructive command patterns
+# One grep -E pattern per line (matched case-insensitively). Trimmed for THIS project: it deploys to GCP (no AWS or Azure).
+# Patterns allow global flags and release tracks (beta/alpha) between the tool and the verb.
+
+# Terraform / OpenTofu (flags such as -chdir=dir may sit between the tool and the verb)
+\bterraform\s+(-\S+\s+)*(apply|destroy)\b
+\btofu\s+(-\S+\s+)*(apply|destroy)\b
+
+# Pulumi
+\bpulumi\b.*\b(up|destroy)\b
+
+# GCP: deletions, destroys, disables, deploys, billing and IAM changes
+\bgcloud\b.*\bdelete\b
+\bgcloud\b.*\b(destroy|disable)\b
+\bgcloud\b.*\b(run|app|functions)\s+deploy\b
+\bgcloud\b.*\bbilling\b.*\b(un)?link\b
+\bgcloud\b.*\bbilling\b.*\bdisable\b
+\bgcloud\b.*(add|remove|set)-iam-policy-binding\b
+\bgcloud\b.*set-iam-policy\b
+\bgcloud\b.*\bstorage\b.*\brm\b
+\bgcloud\b.*\blifecycle-file\b
+
+# GCP: Cloud Storage via gsutil (rm/rb and their aliases, rsync with -d in any flag bundle, lifecycle rules, ACL/IAM changes that can make a bucket public)
+\bgsutil\b.*\b(rm|rb|del|delete|remove|rmdir|deletebucket|removebucket|removebuckets)\b
+\bgsutil\b.*\blifecycle\s+set\b
+\bgsutil\b.*\b(mv|move|ren|rename)\b
+\bgcloud\b.*\bstorage\b.*\bmv\b
+\bgcloud\b.*\bstorage\b.*\bupdate\b.*--(no-versioning|clear-lifecycle|predefined-(default-object-)?acl|add-acl-grant|clear-soft-delete)
+\bgsutil\b.*\bversioning\s+set\s+off\b
+\bgsutil\b.*\brsync\b.*\s-[A-Za-z]*d
+\bgsutil\b.*\b(iam|acl|defacl)\s+(ch|set)\b
+
+# GCP: BigQuery (global flags may precede the verb; DDL/DML through bq query)
+\bbq\b.*\b(rm|rmdir)\b
+\bbq\b.*\bquery\b.*\b(drop|delete|truncate)\b
+
+# Firebase (Google)
+\bfirebase\b.*\b(deploy|hosting:disable|hosting:clone)\b
+\bfirebase\b.*:(delete|destroy|prune|uninstall|rollback)\b
+\bfirebase\b.*\bdataconnect:sql:migrate\b
+\bfirebase\b.*\bdatabase:(remove|set|update|push)\b
+
+# Kubernetes (GKE) and Helm — deletes anywhere (the current context may be production); applies/installs against prod
+\bkubectl\b.*\bdelete\b
+\bkubectl\b.*\bapply\b.*--context[= ](prod|production)\b
+\bhelm\b.*\b(uninstall|delete|rollback)\b
+\bhelm\b.*\b(install|upgrade)\b.*--kube-context[= ](prod|production)\b
+
+# Databases: migrations against a non-local environment, and DROPs through a CLI client
+\b(npx\s+)?(prisma|knex|sequelize|alembic|flyway)\s+.*(migrate|upgrade)\b.*(NODE_ENV=production|--env[= ]prod)
+\b(psql|mysql)\b.*[Dd][Rr][Oo][Pp]\s+([Tt][Aa][Bb][Ll][Ee]|[Dd][Aa][Tt][Aa][Bb][Aa][Ss][Ee]|[Ss][Cc][Hh][Ee][Mm][Aa])\b
+
+# Container registry (incl. Artifact Registry / GCR) — pushing a prod-tagged image
+\bdocker\s+push\s+.*:(prod|production|latest)\b
