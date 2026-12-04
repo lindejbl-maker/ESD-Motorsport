@@ -1,6 +1,13 @@
+10-lint.sh 225b3d40db7800a919e40a21baf4d083363a6623447b73144e3247341b8fb72e lint.sh
+15-format.sh e95fcf9aef534b4643058c942136b39f80d0c1023a6791664ed5055acbba2822 format.sh
+20-coverage.slow.sh 74c03d0e9260f460343fe44e2784e9af75a6c72c9c5f1758448e1c33788749a3 coverage.slow.sh
 26-trufflehog.slow.sh 7e7cd96bbebb1ccc48d977a8ec247503a7d3c4504bbc7d8d3517c0f45ad3eb9b trufflehog.slow.sh
 27-sast-plus.slow.sh c9033ee498b6e48716a585ca5674e75938220f416608b751c59d24904921f36f sast-plus.slow.sh
 28-security-scan.slow.sh 4580a626c0bb1a6844381f20838ad93d6456ff3361c3cdcd9e5cbb7edd92800c security-scan.slow.sh
+30-e2e.slow.sh 7ee41d13dd2b8f83b6f8ec0e5220c74fac9e6334315624ebda298e025deb26e0 e2e-playwright.slow.sh
+35-no-skipped-tests.slow.sh b39fa92e11a6e00315d14b147dff1b2f36e969f4877b50cb85024761875aa926 no-skipped-tests.slow.sh
+45-mutation.heavy.sh 299cc91bfa95b34401dd33c3a5b55b2aefdddccddd67080f657a8e44bf12152e mutation.heavy.sh
+46-mutation-fresh.slow.sh 159a21f5ffc472a4bb9f8f67f922c56bdbf7630b6d64e02962a1ee35c1e06077 mutation-fresh.slow.sh
 50-reviewer-canary.heavy.sh 706727423e6cf0d5d3dfa110241e13c2f7aceb72c40654b3985f40658fa16962 reviewer-canary.heavy.sh
 51-canary-fresh.slow.sh 22184ca6a1c8a38b67c53b48b53868d3cf892b4d33087915e3a16f0430c0e30b canary-fresh.slow.sh
 @canary

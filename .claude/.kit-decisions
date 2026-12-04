@@ -6,11 +6,3 @@ owasp-api na Nothing in this static site uses it
 owasp-llm na Nothing in this static site uses it
 cost-gate na Cost Gate Kit is AWS-only; this project targets GCP
 web declined No test URL available for the web check yet
-lint declined No linter or formatter configured yet; one small JS file
-format declined No linter or formatter configured yet; one small JS file
-e2e declined No test runner or Playwright config exists yet
-coverage declined No test runner or Playwright config exists yet
-no-skips declined No test runner or Playwright config exists yet
-dast declined No test deployment URL exists yet
-dast-plus declined No test deployment URL exists yet
-mutation declined No test runner yet so no mutation command; static HTML/JS/CSS site

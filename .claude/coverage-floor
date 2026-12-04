@@ -1,0 +1,3 @@
+# Coverage floor (percent), a ratchet: raise it as coverage grows, never lower it without a comment saying why.
+# Matches the lines/statements/functions thresholds in vitest.config.js (measured: 100% lines, 98.4% branches).
+95
