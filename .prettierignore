@@ -1,0 +1,14 @@
+# Not site source: Kit config and tooling, generated output, lockfile, images
+.claude/
+CLAUDE.md
+scripts/
+assets/
+package-lock.json
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.stryker-tmp/
+reports/
+.vitest/
+.semgrep/

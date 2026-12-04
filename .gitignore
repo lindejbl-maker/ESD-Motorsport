@@ -3,6 +3,15 @@
 .claude/settings.local.json
 .claude/worktrees/
 
+# Node tooling output
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.stryker-tmp/
+.vitest/
+reports/
+
 # Agent Governance Kit — code-review marker
 .claude/.review-pass
 .claude/.mutation-last-run

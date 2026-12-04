@@ -1,282 +1,533 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ESD Motorsport — Karting Driver Coaching & Data Analysis</title>
-  <meta name="description" content="ESD Motorsport: karting driver coaching and data analysis with Ethan Stier, 2x Western Province Champion." />
-  <link rel="icon" href="assets/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
-</head>
-<body>
-  <header class="nav" id="top">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="ESD Motorsport home">
-        <img src="assets/logo.png" alt="" class="brand-logo" />
-        <span>ESD <em>Motorsport</em></span>
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav id="nav-links" class="nav-links">
-        <a href="#coaching">Coaching</a>
-        <a href="#data">Data Analysis</a>
-        <a href="#about">About Ethan</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#process">How It Works</a>
-        <a href="#contact" class="btn btn-sm">Book a Session</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-photo">
-        <img class="hero-photo-main" src="assets/photos/kart-grid.jpg" alt="Ethan Stier in the blue #42 kart on the grid at the Rotax South African Kart Championships" fetchpriority="high" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ESD Motorsport — Karting Driver Coaching & Data Analysis</title>
+    <meta
+      name="description"
+      content="ESD Motorsport: karting driver coaching and data analysis with Ethan Stier, 2x Western Province Champion."
+    />
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=11" />
+  </head>
+  <body>
+    <header class="nav" id="top">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="ESD Motorsport home">
+          <img src="assets/logo.png" alt="" class="brand-logo" />
+          <span>ESD <em>Motorsport</em></span>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="nav-links" class="nav-links">
+          <a href="#coaching">Coaching</a>
+          <a href="#data">Data Analysis</a>
+          <a href="#about">About Ethan</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#process">How It Works</a>
+          <a href="#contact" class="btn btn-sm">Book a Session</a>
+        </nav>
       </div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="speed-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <img src="assets/logo.png" alt="Ethan Stier Development logo" class="hero-badge" />
-          <p class="eyebrow">Karting Driver Coaching &amp; Data Analysis</p>
-          <h1>Find the <span class="accent">tenths</span> you're leaving on track.</h1>
-          <p class="lead">ESD Motorsport combines trackside coaching with in-depth data analysis to make you a faster, more consistent karting driver — led by <strong>Ethan Stier, 2x Western Province Champion</strong>.</p>
-          <div class="hero-cta">
-            <a href="#contact" class="btn">Book a Session</a>
-            <a href="#coaching" class="btn btn-ghost">Explore Services</a>
-          </div>
-          <div class="champ-badge">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Zm-3 1h3v2a3 3 0 0 1-3-3V5Zm13 0h3v-1a3 3 0 0 1-3 3V5ZM10 14h4v3h3v3H7v-3h3v-3Z" fill="currentColor"/></svg>
-            <div><strong>2x Western Province Champion</strong><span>Ethan Stier — Founder &amp; Head Coach</span></div>
-          </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-photo">
+          <img
+            class="hero-photo-main"
+            src="assets/photos/kart-grid.jpg"
+            alt="Ethan Stier in the blue #42 kart on the grid at the Rotax South African Kart Championships"
+            fetchpriority="high"
+          />
         </div>
-      </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="stats">
-      <div class="container stats-grid">
-        <div><b>2x</b><span>Western Province Champion</span></div>
-        <div><b>1-on-1</b><span>Personal trackside coaching</span></div>
-        <div><b>Lap-by-lap</b><span>Telemetry &amp; video review</span></div>
-        <div><b>All levels</b><span>Beginners to championship racers</span></div>
-      </div>
-    </section>
-
-    <!-- COACHING -->
-    <section class="section" id="coaching">
-      <div class="container">
-        <p class="eyebrow">Driver Coaching</p>
-        <h2>Coaching built around <span class="accent">you</span>.</h2>
-        <p class="section-lead">Whether you're turning your first laps or chasing a championship, every session is tailored to your driving, your kart and your goals.</p>
-        <div class="cards">
-          <article class="card">
-            <span class="card-num">01</span>
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 17c4 0 5-10 9-10s5 10 9 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="7" r="2" fill="currentColor"/></svg></div>
-            <h3>Racecraft &amp; Lines</h3>
-            <p>Braking points, apexes, corner exits and the racing line — learn where time is really made on every corner of the circuit.</p>
-          </article>
-          <article class="card">
-            <span class="card-num">02</span>
-            <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 12l5-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-            <h3>Trackside Sessions</h3>
-            <p>Live coaching at the track: watching your laps, giving feedback between runs and helping you apply changes straight away.</p>
-          </article>
-          <article class="card">
-            <span class="card-num">03</span>
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
-            <h3>Race Weekend Support</h3>
-            <p>Practice, qualifying and race preparation — strategy, overtaking, defending and staying composed when it counts.</p>
-          </article>
-          <article class="card">
-            <span class="card-num">04</span>
-            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3Zm-3 17h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
-            <h3>Mindset &amp; Consistency</h3>
-            <p>Build the focus and routines that turn one fast lap into a whole race of fast laps.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <div class="kerb" aria-hidden="true"></div>
-
-    <!-- DATA -->
-    <section class="section section-alt" id="data">
-      <div class="container data-grid">
-        <div>
-          <p class="eyebrow">Data Analysis</p>
-          <h2>The data doesn't lie — <span class="accent">we read it for you</span>.</h2>
-          <p class="section-lead">We break down your data logger and video to show exactly where you're gaining and losing time, then turn it into a clear action plan.</p>
-          <ul class="checks">
-            <li><b>Speed traces</b> — compare your laps against your best lap or a reference driver.</li>
-            <li><b>Braking &amp; throttle</b> — see where you brake too early, too late or too long.</li>
-            <li><b>Sector &amp; time-delta</b> — pinpoint the exact corners costing you time.</li>
-            <li><b>RPM &amp; gearing</b> — check engine usage and setup choices.</li>
-            <li><b>Video overlay</b> — match on-board footage to the numbers.</li>
-          </ul>
-        </div>
-        <figure class="telemetry" aria-label="Example speed trace comparing two laps">
-          <figcaption>
-            <span class="legend"><i class="l-you"></i>Your lap</span>
-            <span class="legend"><i class="l-ref"></i>Reference</span>
-            <span class="delta">Δ <b>−0.214s</b></span>
-          </figcaption>
-          <svg viewBox="0 0 400 200" preserveAspectRatio="none">
-            <g class="grid">
-              <line x1="0" y1="50" x2="400" y2="50"/><line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="150" x2="400" y2="150"/>
-              <line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="300" y1="0" x2="300" y2="200"/>
-            </g>
-            <path class="trace-ref" d="M0,150 C30,60 60,40 85,45 C100,48 105,140 125,150 C150,158 165,70 200,55 C225,45 235,130 255,140 C280,152 300,40 335,35 C355,33 365,120 380,135 L400,140"/>
-            <path class="trace-you" d="M0,150 C30,70 58,52 80,55 C98,58 100,150 122,160 C148,170 165,85 198,70 C222,60 232,138 252,150 C276,160 298,55 330,48 C352,45 362,125 380,142 L400,148"/>
-          </svg>
-          <p class="telemetry-note">Example speed trace — illustrative only</p>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="about-card">
-          <img src="assets/photos/helmet.jpg" alt="Ethan Stier in his helmet and race suit on the grid" loading="lazy" />
-          <div class="about-title">
-            <b>2x</b>
-            <span>Western Province<br/>Champion</span>
-          </div>
-        </div>
-        <div>
-          <p class="eyebrow">About Ethan</p>
-          <h2>Meet Ethan Stier.</h2>
-          <p class="section-lead">Ethan Stier is a <strong>2x Western Province Karting Champion</strong> and the founder of ESD Motorsport (Ethan Stier Development).</p>
-          <p>Having won at championship level, Ethan knows what it takes to be quick — and how small details add up to big gains. ESD Motorsport was built to pass that knowledge on, combining a racer's feel for the kart with a data-driven approach so every driver can understand <em>why</em> they're fast and <em>how</em> to go faster.</p>
-          <p>Hard-charging, focused and always developing — just like the bull in the logo.</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="kerb" aria-hidden="true"></div>
-
-    <!-- GALLERY -->
-    <section class="section section-alt" id="gallery">
-      <div class="container">
-        <p class="eyebrow">On Track</p>
-        <h2>Racing at the <span class="accent">front</span>.</h2>
-        <p class="section-lead">Ethan in the #42 kart, racing against South Africa's best karting drivers. Tap a photo to view it full screen.</p>
-        <div class="gallery">
-          <figure><button type="button" class="g-open"><img src="assets/photos/kart-straight.jpg" alt="Ethan's #42 kart riding the kerb on corner exit" loading="lazy" /></button></figure>
-          <figure><button type="button" class="g-open"><img src="assets/photos/kart-profile.jpg" alt="Side view of Ethan cornering in the #42 kart" loading="lazy" /></button></figure>
-          <figure><button type="button" class="g-open"><img src="assets/photos/kart-rotax.jpg" alt="Ethan leading another kart through a hairpin past a Rotax banner" loading="lazy" /></button></figure>
-          <figure><button type="button" class="g-open"><img src="assets/photos/kart-pack.jpg" alt="Ethan racing in a pack of karts in front of the Castrol tower" loading="lazy" /></button></figure>
-        </div>
-        <div class="g-strip-wrap">
-          <div class="g-strip-head">
-            <h3>More from the track <span>11 photos</span></h3>
-            <div class="g-strip-nav">
-              <button type="button" class="g-strip-btn" data-dir="-1" aria-label="Scroll photos left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <button type="button" class="g-strip-btn" data-dir="1" aria-label="Scroll photos right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="speed-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <img src="assets/logo.png" alt="Ethan Stier Development logo" class="hero-badge" />
+            <p class="eyebrow">Karting Driver Coaching &amp; Data Analysis</p>
+            <h1>Find the <span class="accent">tenths</span> you're leaving on track.</h1>
+            <p class="lead">
+              ESD Motorsport combines trackside coaching with in-depth data analysis to make you a faster, more consistent karting driver —
+              led by <strong>Ethan Stier, 2x Western Province Champion</strong>.
+            </p>
+            <div class="hero-cta">
+              <a href="#contact" class="btn">Book a Session</a>
+              <a href="#coaching" class="btn btn-ghost">Explore Services</a>
+            </div>
+            <div class="champ-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M7 4h10v3a5 5 0 0 1-10 0V4Zm-3 1h3v2a3 3 0 0 1-3-3V5Zm13 0h3v-1a3 3 0 0 1-3 3V5ZM10 14h4v3h3v3H7v-3h3v-3Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <div><strong>2x Western Province Champion</strong><span>Ethan Stier — Founder &amp; Head Coach</span></div>
             </div>
           </div>
-          <div class="g-strip" tabindex="0" aria-label="More photos from the track">
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-leading.jpg" width="1200" height="1600" alt="Ethan leading the field in the #42 kart on an overcast day" loading="lazy" /></button></figure>
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-corner.jpg" width="1200" height="1600" alt="Ethan in the #42 kart leading a group of karts into a corner" loading="lazy" /></button></figure>
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-hills.jpg" width="1066" height="1600" alt="Ethan in the #542 kart with green hills behind the track" loading="lazy" /></button></figure>
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-542-front.jpg" width="1600" height="1066" alt="Front view of Ethan in the #542 kart on the racing line" loading="lazy" /></button></figure>
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-orange-battle.jpg" width="1200" height="1600" alt="Ethan in the #42 kart ahead of an orange kart in front of the crowd" loading="lazy" /></button></figure>
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-542-side.jpg" width="1600" height="1066" alt="Ethan in the light-blue #542 kart, side view through a corner" loading="lazy" /></button></figure>
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-542-turn.jpg" width="1600" height="1066" alt="Ethan turning in the #542 kart in a blue race suit" loading="lazy" /></button></figure>
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-542-pack.jpg" width="1600" height="1066" alt="Ethan racing the #542 kart in a pack of karts" loading="lazy" /></button></figure>
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-house-of-champions.jpg" width="1200" height="1600" alt="Ethan leading in the #42 kart in front of the House of Champions grandstand" loading="lazy" /></button></figure>
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-low-angle.jpg" width="1600" height="1066" alt="Low-angle shot of Ethan in the carbon Stier Racing kart on the grid" loading="lazy" /></button></figure>
-            <figure><button type="button" class="g-open"><img src="assets/photos/kart-side-by-side.jpg" width="1320" height="886" alt="Ethan in the blue #42 kart side by side with a red kart through a corner" loading="lazy" /></button></figure>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="stats">
+        <div class="container stats-grid">
+          <div><b>2x</b><span>Western Province Champion</span></div>
+          <div><b>1-on-1</b><span>Personal trackside coaching</span></div>
+          <div><b>Lap-by-lap</b><span>Telemetry &amp; video review</span></div>
+          <div><b>All levels</b><span>Beginners to championship racers</span></div>
+        </div>
+      </section>
+
+      <!-- COACHING -->
+      <section class="section" id="coaching">
+        <div class="container">
+          <p class="eyebrow">Driver Coaching</p>
+          <h2>Coaching built around <span class="accent">you</span>.</h2>
+          <p class="section-lead">
+            Whether you're turning your first laps or chasing a championship, every session is tailored to your driving, your kart and your
+            goals.
+          </p>
+          <div class="cards">
+            <article class="card">
+              <span class="card-num">01</span>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 17c4 0 5-10 9-10s5 10 9 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" />
+                  <circle cx="12" cy="7" r="2" fill="currentColor" />
+                </svg>
+              </div>
+              <h3>Racecraft &amp; Lines</h3>
+              <p>
+                Braking points, apexes, corner exits and the racing line — learn where time is really made on every corner of the circuit.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-num">02</span>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none" />
+                  <path d="M12 12l5-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Trackside Sessions</h3>
+              <p>
+                Live coaching at the track: watching your laps, giving feedback between runs and helping you apply changes straight away.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-num">03</span>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 20V10m6 10V4m6 16v-7m4 7H2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Race Weekend Support</h3>
+              <p>Practice, qualifying and race preparation — strategy, overtaking, defending and staying composed when it counts.</p>
+            </article>
+            <article class="card">
+              <span class="card-num">04</span>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3Zm-3 17h6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>Mindset &amp; Consistency</h3>
+              <p>Build the focus and routines that turn one fast lap into a whole race of fast laps.</p>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- PROCESS -->
-    <section class="section" id="process">
-      <div class="container">
-        <p class="eyebrow">How It Works</p>
-        <h2>From first chat to <span class="accent">faster laps</span>.</h2>
-        <ol class="steps">
-          <li><span>01</span><h3>Get in touch</h3><p>Tell us about your experience, your kart class and what you want to achieve.</p></li>
-          <li><span>02</span><h3>Assess</h3><p>We watch you drive and review your data to find your strengths and the biggest opportunities.</p></li>
-          <li><span>03</span><h3>Coach</h3><p>Focused trackside work on the areas that will make the biggest difference to your lap time.</p></li>
-          <li><span>04</span><h3>Analyse &amp; improve</h3><p>Data debriefs after each session track your progress and set the next targets.</p></li>
-        </ol>
-      </div>
-    </section>
+      <div class="kerb" aria-hidden="true"></div>
 
-    <div class="kerb" aria-hidden="true"></div>
-
-    <!-- CONTACT -->
-    <section class="section section-alt contact" id="contact">
-      <div class="container contact-grid">
-        <div>
-          <p class="eyebrow">Book a Session</p>
-          <h2>Ready to go <span class="accent">faster</span>?</h2>
-          <p class="section-lead">Book coaching or a data analysis session, or ask about packages and pricing. Fill in the form and it opens WhatsApp with your message ready to send, or chat to Ethan directly.</p>
-          <a class="btn btn-ghost wa-direct" href="https://wa.me/27817944322?text=Hi%20Ethan%2C%20I%27d%20like%20to%20find%20out%20about%20ESD%20Motorsport%20coaching." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-icon"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.2-.4.5-.5.8-.5h.5l1 2.2-.6.9c.5 1 1.3 1.8 2.3 2.3l.9-.6 2.2 1v.5c0 .3-.1.6-.5.8-.6.4-1.5.5-2.6 0a8 8 0 0 1-4-4c-.5-1.1-.4-2 0-2.6z"/></svg>Chat on WhatsApp</a>
-          <p class="wa-number">WhatsApp <a href="https://wa.me/27817944322" target="_blank" rel="noopener">+27 81 794 4322</a></p>
+      <!-- DATA -->
+      <section class="section section-alt" id="data">
+        <div class="container data-grid">
+          <div>
+            <p class="eyebrow">Data Analysis</p>
+            <h2>The data doesn't lie — <span class="accent">we read it for you</span>.</h2>
+            <p class="section-lead">
+              We break down your data logger and video to show exactly where you're gaining and losing time, then turn it into a clear
+              action plan.
+            </p>
+            <ul class="checks">
+              <li><b>Speed traces</b> — compare your laps against your best lap or a reference driver.</li>
+              <li><b>Braking &amp; throttle</b> — see where you brake too early, too late or too long.</li>
+              <li><b>Sector &amp; time-delta</b> — pinpoint the exact corners costing you time.</li>
+              <li><b>RPM &amp; gearing</b> — check engine usage and setup choices.</li>
+              <li><b>Video overlay</b> — match on-board footage to the numbers.</li>
+            </ul>
+          </div>
+          <figure class="telemetry" aria-label="Example speed trace comparing two laps">
+            <figcaption>
+              <span class="legend"><i class="l-you"></i>Your lap</span>
+              <span class="legend"><i class="l-ref"></i>Reference</span>
+              <span class="delta">Δ <b>−0.214s</b></span>
+            </figcaption>
+            <svg viewBox="0 0 400 200" preserveAspectRatio="none">
+              <g class="grid">
+                <line x1="0" y1="50" x2="400" y2="50" />
+                <line x1="0" y1="100" x2="400" y2="100" />
+                <line x1="0" y1="150" x2="400" y2="150" />
+                <line x1="100" y1="0" x2="100" y2="200" />
+                <line x1="200" y1="0" x2="200" y2="200" />
+                <line x1="300" y1="0" x2="300" y2="200" />
+              </g>
+              <path
+                class="trace-ref"
+                d="M0,150 C30,60 60,40 85,45 C100,48 105,140 125,150 C150,158 165,70 200,55 C225,45 235,130 255,140 C280,152 300,40 335,35 C355,33 365,120 380,135 L400,140"
+              />
+              <path
+                class="trace-you"
+                d="M0,150 C30,70 58,52 80,55 C98,58 100,150 122,160 C148,170 165,85 198,70 C222,60 232,138 252,150 C276,160 298,55 330,48 C352,45 362,125 380,142 L400,148"
+              />
+            </svg>
+            <p class="telemetry-note">Example speed trace — illustrative only</p>
+          </figure>
         </div>
-        <form class="contact-form" id="contact-form" novalidate>
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required />
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section" id="about">
+        <div class="container about-grid">
+          <div class="about-card">
+            <img src="assets/photos/helmet.jpg" alt="Ethan Stier in his helmet and race suit on the grid" loading="lazy" />
+            <div class="about-title">
+              <b>2x</b>
+              <span>Western Province<br />Champion</span>
+            </div>
           </div>
-          <div class="field">
-            <label for="service">Interested in</label>
-            <select id="service" name="service">
-              <option>Driver Coaching</option>
-              <option>Data Analysis</option>
-              <option>Coaching + Data Analysis</option>
-              <option>Race Weekend Support</option>
-            </select>
+          <div>
+            <p class="eyebrow">About Ethan</p>
+            <h2>Meet Ethan Stier.</h2>
+            <p class="section-lead">
+              Ethan Stier is a <strong>2x Western Province Karting Champion</strong> and the founder of ESD Motorsport (Ethan Stier
+              Development).
+            </p>
+            <p>
+              Having won at championship level, Ethan knows what it takes to be quick — and how small details add up to big gains. ESD
+              Motorsport was built to pass that knowledge on, combining a racer's feel for the kart with a data-driven approach so every
+              driver can understand <em>why</em> they're fast and <em>how</em> to go faster.
+            </p>
+            <p>Hard-charging, focused and always developing — just like the bull in the logo.</p>
           </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" placeholder="Your experience, kart class, goals…"></textarea>
+        </div>
+      </section>
+
+      <div class="kerb" aria-hidden="true"></div>
+
+      <!-- GALLERY -->
+      <section class="section section-alt" id="gallery">
+        <div class="container">
+          <p class="eyebrow">On Track</p>
+          <h2>Racing at the <span class="accent">front</span>.</h2>
+          <p class="section-lead">
+            Ethan in the #42 kart, racing against South Africa's best karting drivers. Tap a photo to view it full screen.
+          </p>
+          <div class="gallery">
+            <figure>
+              <button type="button" class="g-open">
+                <img src="assets/photos/kart-straight.jpg" alt="Ethan's #42 kart riding the kerb on corner exit" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="g-open">
+                <img src="assets/photos/kart-profile.jpg" alt="Side view of Ethan cornering in the #42 kart" loading="lazy" />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="g-open">
+                <img
+                  src="assets/photos/kart-rotax.jpg"
+                  alt="Ethan leading another kart through a hairpin past a Rotax banner"
+                  loading="lazy"
+                />
+              </button>
+            </figure>
+            <figure>
+              <button type="button" class="g-open">
+                <img src="assets/photos/kart-pack.jpg" alt="Ethan racing in a pack of karts in front of the Castrol tower" loading="lazy" />
+              </button>
+            </figure>
           </div>
-          <button type="submit" class="btn"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-icon"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.2-.4.5-.5.8-.5h.5l1 2.2-.6.9c.5 1 1.3 1.8 2.3 2.3l.9-.6 2.2 1v.5c0 .3-.1.6-.5.8-.6.4-1.5.5-2.6 0a8 8 0 0 1-4-4c-.5-1.1-.4-2 0-2.6z"/></svg>Send via WhatsApp</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
+          <div class="g-strip-wrap">
+            <div class="g-strip-head">
+              <h3>More from the track <span>11 photos</span></h3>
+              <div class="g-strip-nav">
+                <button type="button" class="g-strip-btn" data-dir="-1" aria-label="Scroll photos left">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </button>
+                <button type="button" class="g-strip-btn" data-dir="1" aria-label="Scroll photos right">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="g-strip" tabindex="0" aria-label="More photos from the track">
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-leading.jpg"
+                    width="1200"
+                    height="1600"
+                    alt="Ethan leading the field in the #42 kart on an overcast day"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-corner.jpg"
+                    width="1200"
+                    height="1600"
+                    alt="Ethan in the #42 kart leading a group of karts into a corner"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-hills.jpg"
+                    width="1066"
+                    height="1600"
+                    alt="Ethan in the #542 kart with green hills behind the track"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-542-front.jpg"
+                    width="1600"
+                    height="1066"
+                    alt="Front view of Ethan in the #542 kart on the racing line"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-orange-battle.jpg"
+                    width="1200"
+                    height="1600"
+                    alt="Ethan in the #42 kart ahead of an orange kart in front of the crowd"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-542-side.jpg"
+                    width="1600"
+                    height="1066"
+                    alt="Ethan in the light-blue #542 kart, side view through a corner"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-542-turn.jpg"
+                    width="1600"
+                    height="1066"
+                    alt="Ethan turning in the #542 kart in a blue race suit"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-542-pack.jpg"
+                    width="1600"
+                    height="1066"
+                    alt="Ethan racing the #542 kart in a pack of karts"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-house-of-champions.jpg"
+                    width="1200"
+                    height="1600"
+                    alt="Ethan leading in the #42 kart in front of the House of Champions grandstand"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-low-angle.jpg"
+                    width="1600"
+                    height="1066"
+                    alt="Low-angle shot of Ethan in the carbon Stier Racing kart on the grid"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+              <figure>
+                <button type="button" class="g-open">
+                  <img
+                    src="assets/photos/kart-side-by-side.jpg"
+                    width="1320"
+                    height="886"
+                    alt="Ethan in the blue #42 kart side by side with a red kart through a corner"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="section" id="process">
+        <div class="container">
+          <p class="eyebrow">How It Works</p>
+          <h2>From first chat to <span class="accent">faster laps</span>.</h2>
+          <ol class="steps">
+            <li>
+              <span>01</span>
+              <h3>Get in touch</h3>
+              <p>Tell us about your experience, your kart class and what you want to achieve.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <h3>Assess</h3>
+              <p>We watch you drive and review your data to find your strengths and the biggest opportunities.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <h3>Coach</h3>
+              <p>Focused trackside work on the areas that will make the biggest difference to your lap time.</p>
+            </li>
+            <li>
+              <span>04</span>
+              <h3>Analyse &amp; improve</h3>
+              <p>Data debriefs after each session track your progress and set the next targets.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="kerb" aria-hidden="true"></div>
+
+      <!-- CONTACT -->
+      <section class="section section-alt contact" id="contact">
+        <div class="container contact-grid">
+          <div>
+            <p class="eyebrow">Book a Session</p>
+            <h2>Ready to go <span class="accent">faster</span>?</h2>
+            <p class="section-lead">
+              Book coaching or a data analysis session, or ask about packages and pricing. Fill in the form and it opens WhatsApp with your
+              message ready to send, or chat to Ethan directly.
+            </p>
+            <a
+              class="btn btn-ghost wa-direct"
+              href="https://wa.me/27817944322?text=Hi%20Ethan%2C%20I%27d%20like%20to%20find%20out%20about%20ESD%20Motorsport%20coaching."
+              target="_blank"
+              rel="noopener"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-icon">
+                <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" />
+                <path
+                  d="M9 8.5c.2-.4.5-.5.8-.5h.5l1 2.2-.6.9c.5 1 1.3 1.8 2.3 2.3l.9-.6 2.2 1v.5c0 .3-.1.6-.5.8-.6.4-1.5.5-2.6 0a8 8 0 0 1-4-4c-.5-1.1-.4-2 0-2.6z"
+                /></svg
+              >Chat on WhatsApp</a
+            >
+            <p class="wa-number">WhatsApp <a href="https://wa.me/27817944322" target="_blank" rel="noopener">+27 81 794 4322</a></p>
+          </div>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="service">Interested in</label>
+              <select id="service" name="service">
+                <option>Driver Coaching</option>
+                <option>Data Analysis</option>
+                <option>Coaching + Data Analysis</option>
+                <option>Race Weekend Support</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Your experience, kart class, goals…"></textarea>
+            </div>
+            <button type="submit" class="btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="wa-icon">
+                <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" />
+                <path
+                  d="M9 8.5c.2-.4.5-.5.8-.5h.5l1 2.2-.6.9c.5 1 1.3 1.8 2.3 2.3l.9-.6 2.2 1v.5c0 .3-.1.6-.5.8-.6.4-1.5.5-2.6 0a8 8 0 0 1-4-4c-.5-1.1-.4-2 0-2.6z"
+                /></svg
+              >Send via WhatsApp
+            </button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div class="checker" aria-hidden="true"></div>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a href="#top" class="brand"
+          ><img src="assets/logo.png" alt="" class="brand-logo" /><span>ESD <em>Motorsport</em></span></a
+        >
+        <p>Karting Driver Coaching &amp; Data Analysis · Ethan Stier, 2x Western Province Champion</p>
+        <p><a class="footer-wa" href="https://wa.me/27817944322" target="_blank" rel="noopener">WhatsApp +27 81 794 4322</a></p>
+        <p class="small">© <span id="year"></span> ESD Motorsport. All rights reserved.</p>
+        <p class="small credit">Website by <a href="https://apexdevhub.com" target="_blank" rel="noopener">Apex Dev Hub</a></p>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <div class="checker" aria-hidden="true"></div>
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a href="#top" class="brand"><img src="assets/logo.png" alt="" class="brand-logo" /><span>ESD <em>Motorsport</em></span></a>
-      <p>Karting Driver Coaching &amp; Data Analysis · Ethan Stier, 2x Western Province Champion</p>
-      <p><a class="footer-wa" href="https://wa.me/27817944322" target="_blank" rel="noopener">WhatsApp +27 81 794 4322</a></p>
-      <p class="small">© <span id="year"></span> ESD Motorsport. All rights reserved.</p>
-      <p class="small credit">Website by <a href="https://apexdevhub.com" target="_blank" rel="noopener">Apex Dev Hub</a></p>
-    </div>
-  </footer>
+    <!-- Full-screen photo viewer -->
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <button type="button" class="lb-btn lb-close" aria-label="Close photo viewer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <figure class="lb-figure">
+        <img class="lb-img" src="" alt="" />
+      </figure>
+      <button type="button" class="lb-btn lb-next" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <p class="lb-count" aria-live="polite"></p>
+    </dialog>
 
-  <!-- Full-screen photo viewer -->
-  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
-    <button type="button" class="lb-btn lb-close" aria-label="Close photo viewer">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-    </button>
-    <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <figure class="lb-figure">
-      <img class="lb-img" src="" alt="" />
-    </figure>
-    <button type="button" class="lb-btn lb-next" aria-label="Next photo">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <p class="lb-count" aria-live="polite"></p>
-  </dialog>
-
-  <script src="script.js?v=11"></script>
-</body>
+    <script src="script.js?v=11"></script>
+  </body>
 </html>
