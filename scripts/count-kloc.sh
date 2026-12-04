@@ -10,6 +10,9 @@
 # line, # comments); else the WHOLE repository (.). Counting the whole repository is the default
 # so code outside src/ (lib/, app/, packages/, services/...) is not silently left out, which made
 # the density look better than it was. Generated and vendored directories are excluded either way.
+# PROJECT CHANGE (owned, see .claude/kit-local-owned): .claude is excluded too. This project counts
+# html and css, and .claude holds a generated dashboard page and the worktrees (.claude/worktrees/,
+# one full copy of the site each), which would otherwise inflate the KLOC that density divides by.
 # Extensions counted: a built-in list of common languages, or the comma-separated list in
 # .claude/kloc-extensions (for example: ts,tsx,py). Markdown, JSON and config files are not code.
 # Output: a single number (KLOC, e.g. "12.4") on stdout. Nothing else - safe
@@ -39,7 +42,7 @@ fi
 
 if command -v cloc >/dev/null 2>&1; then
   LINES=$(cloc "${EXISTING_ROOTS[@]}" \
-    --exclude-dir=node_modules,dist,build,.next,coverage,vendor,generated,.git \
+    --exclude-dir=node_modules,dist,build,.next,coverage,vendor,generated,.git,.claude \
     --include-ext="$EXTS" \
     --json 2>/dev/null | jq '.SUM.code // 0')
 else
@@ -55,7 +58,7 @@ else
     \( "${NAMES[@]}" \) \
     -not -path '*/node_modules/*' -not -path '*/dist/*' -not -path '*/build/*' \
     -not -path '*/.next/*' -not -path '*/coverage/*' -not -path '*/vendor/*' \
-    -not -path '*/generated/*' -not -path '*/.git/*' \
+    -not -path '*/generated/*' -not -path '*/.git/*' -not -path '*/.claude/*' \
     -exec cat {} + 2>/dev/null | grep -cve '^[[:space:]]*$' -e '^[[:space:]]*//' -e '^[[:space:]]*#' || true)
 fi
 python3 -c "print(round(${LINES:-0} / 1000, 3))"
