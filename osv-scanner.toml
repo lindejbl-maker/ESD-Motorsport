@@ -1,0 +1,32 @@
+# Accepted findings for the dev-only npm toolchain (see docs/security/dev-toolchain-dependencies.md section 7).
+# All are Medium severity, in dev dependencies that never ship to the site and take no outside input.
+# Revisit by the date below, or earlier when Stryker or minimatch publish fixed versions.
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2027-03-04
+reason = "minimatch (dev, via Stryker): not reachable from outside; revisit when a fixed release is adopted"
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2027-03-04
+reason = "minimatch (dev, via Stryker): not reachable from outside; revisit when a fixed release is adopted"
+
+[[IgnoredVulns]]
+id = "GHSA-4mjr-xmp4-gh2g"
+ignoreUntil = 2027-03-04
+reason = "qs (dev, via typed-rest-client in Stryker): not reachable from outside; revisit when Stryker updates"
+
+[[IgnoredVulns]]
+id = "GHSA-6pq8-jhm2-2vcw"
+ignoreUntil = 2027-03-04
+reason = "qs (dev, via typed-rest-client in Stryker): not reachable from outside; revisit when Stryker updates"
+
+[[IgnoredVulns]]
+id = "GHSA-q8mj-m7cp-5q26"
+ignoreUntil = 2027-03-04
+reason = "qs (dev, via typed-rest-client in Stryker): not reachable from outside; revisit when Stryker updates"
+
+[[IgnoredVulns]]
+id = "GHSA-x5fp-wj9c-mxmx"
+ignoreUntil = 2027-03-04
+reason = "qs (dev, via typed-rest-client in Stryker): not reachable from outside; revisit when Stryker updates"
