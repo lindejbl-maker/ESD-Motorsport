@@ -1,0 +1,3 @@
+# Packages allowed to run install scripts (checked by 38-supply-chain.slow.sh).
+# fsevents: optional macOS file-watcher used by dev tooling; well known and widely used.
+fsevents
