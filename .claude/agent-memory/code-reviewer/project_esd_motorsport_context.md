@@ -50,4 +50,14 @@ plain one). scripts/count-kloc.sh is a locally OWNED copy (see .claude/kit-local
 Defect-log PRs (agent/defect-log-N) only append recorder lines to .claude/defects.jsonl; key order is
 date,severity,class,files,source,commit,kloc_at_fix. The `commit` field is HEAD at review time (often the prior merge commit,
 not the fix commit), so a mismatch with the reviewed branch's own commit is expected, not a defect. security-sensitive.txt is empty for these.
+Threat-note section 9 (review records, 2026-12-05): cross-check every PR/round claim against .claude/defects.jsonl (entries
+group by HEAD commit and timestamp = review rounds; e.g. 28-39 = PR #7's 12 defects, 41-43 PR #11, 44 PR #13, 15-19 PR #3, 20-24
+PR #4). Only owner risk acceptance on record: licences in dev-toolchain s7 (Adrian, 2026-12-05); npm audit/osv acceptances are NOT
+owner-attributed, so flag any "owner decision" wording that sweeps them in. Flag gate-existence used as proof a review happened.
+Verify cited SHAs without a shell: `.git/logs/HEAD` (plain-text reflog: commits, merges via pull, epoch+0200) and the
+`PR-HEAD-SHA:` line at the end of each `.claude/review-input/pr-N.diff` (true PR heads: #3=d54ee67, not 6b9681c; #4=177def1;
+#7=ccd1f19; #9=ba61d1d; #11=5170ac5; #13=86a0a94). A defects.jsonl `commit` is HEAD at review time, NOT the PR head.
+Reflog epoch -> UTC: 2026-12-04T00:00Z = 1796342400 (add 86400/day). PR #7 rounds = 5 defect timestamp groups (08:23/27/29/33/35)
++ a passing 6th. PR bodies are NOT in the repo (pr-N.diff has no body), so "the PR body states" claims are unverifiable here; accept if attributed.
+Threat-note s9 records were finalised in round 3 (2026-12-05, branch agent/threat-note-signoffs) with PASS.
 For PR reviews (`prepare-review.sh --pr N`) security-sensitive.txt is computed from the empty staged diff, so check .claude/security-paths against the PR's files yourself (docs/security/ matches).
