@@ -3,7 +3,16 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules/', 'coverage/', 'playwright-report/', 'test-results/', '.stryker-tmp/', 'reports/', '.claude/'],
+    ignores: [
+      'node_modules/',
+      'coverage/',
+      'playwright-report/',
+      'test-results/',
+      '.stryker-tmp/',
+      'reports/',
+      '.claude/',
+      '.firebase-public/',
+    ],
   },
   js.configs.recommended,
   {
