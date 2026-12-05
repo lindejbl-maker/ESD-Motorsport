@@ -36,3 +36,5 @@ reports/
 .claude/.infra-approved-*
 .claude/.infra-plan-reviewed-*
 .claude/.recorder.log
+.firebase/
+.firebase-public/
