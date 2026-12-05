@@ -23,7 +23,9 @@ A site-only change (html/css/js) leaves security-sensitive.txt empty: no OWASP l
 compares deploy/, 13 compares firebase.json. Check that parity checks also pin WHAT gets published (firebase.json `hosting.public`,
 ignore list does not cover docs/tests/scripts), and that threat notes do not claim 36-security-headers.slow.sh verifies more than
 it does (presence of CSP/nosniff/referrer-policy/HSTS-on-https + frame protection only, first header instance only; extra names via
-.claude/required-headers). Firebase HSTS behaviour is unverified in repo: flag any doc/comment stating it as fact.
+.claude/required-headers). Firebase HSTS: verified 2026-12-05 on esdmotorsport-prod.web.app ONLY (max-age=31556926; includeSubDomains; preload, one
+header); custom domain not yet verified, so flag docs that extend it to the custom domain as fact. web.app is itself a preloaded
+TLD. Preload header meets hstspreload.org bar, and anyone (not just the owner) can submit a qualifying apex domain.
 build-hosting-dir.sh builds site files from `git archive HEAD` but the Firebase CLI reads the WORKING-TREE firebase.json
 (headers) and check 13 only runs at commit/CI (no .github/workflows: CI is local only), so check that deploy-time
 guards cover a dirty tree / non-main HEAD. As of round 3 (2026-12-05) the guard is the firebase.json `predeploy` hook itself, so
