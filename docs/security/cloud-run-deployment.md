@@ -2,7 +2,7 @@
 
 - **Change:** adds `deploy/` (Dockerfile and nginx config for the production image), a header-parity check, and deploys the static site to a new Google Cloud project (`esdmotorsport-prod`, region africa-south1) as a public Cloud Run service, with the image in Artifact Registry, billed to the owner's billing account.
 - **Author / date:** Claude Code with Adrian Linde, 2026-12-05
-- **Status:** draft (section 9 to be filled in by the reviewer)
+- **Status:** reviewed (see section 9); owner acceptance not recorded; to be superseded by `firebase-hosting.md`
 
 ## 1. What is protected
 
@@ -64,4 +64,12 @@ The commands that deploy this must do all of the following; this note is only tr
 
 ## 9. Review
 
-To be recorded by the reviewer.
+Recorded 2026-12-05 from the review history. This section is a factual record; it is not the review marker the Kit's gates read.
+
+- **Reviewer:** the `code-reviewer` agent (pinned to `claude-opus-5-5` in `.claude/agents/code-reviewer.md`), reviewing as an attacker, with the verdict recorded by the review recorder. No record here confirms which model actually ran.
+- **Change reviewed:** PR #7 (merge commit `5f1ce67`): the production image, the header-parity check and this note. Six review rounds on the staged diff: five found weaknesses (the first in this note's controls and config drift, the later ones mostly in the parity check) and the sixth returned PASS with no Critical or Warning findings, as the PR body states. The PR review on head `ccd1f19` also returned PASS. The 12 review-caught defects are logged in `.claude/defects.jsonl` (entries 28 to 39, committed in PR #8).
+- **Later edits:** PR #9 added the budget-alert line and corrected an overclaim about what the instance cap limits (compute cost, not request or egress charges). Two review rounds: the first returned a security-verdict FAIL for that overclaim (logged as a Warning, entry 40), and the second returned PASS.
+- **Not recorded here:** the post-deploy header and TLS check of the live Cloud Run URL. Nothing in this note proves it was done.
+- **Known limit:** the parity check guards against accidental drift, not a determined committer (see section 4).
+- **Superseded by:** `firebase-hosting.md` once production moves to Firebase Hosting. Until the Cloud Run service is retired, this note still describes a live origin.
+- **Owner acceptance:** not recorded. Adrian Linde to confirm.
