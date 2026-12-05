@@ -1,0 +1,2 @@
+# The active scan only runs when the target sends this header (set in test-env/nginx.conf).
+X-Test-Env: esd-motorsport

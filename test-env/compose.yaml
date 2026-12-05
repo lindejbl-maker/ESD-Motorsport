@@ -1,0 +1,20 @@
+# Needs a Docker Desktop-style engine such as OrbStack: the scanners reach it as host.docker.internal.
+# Local TEST deployment of the static site (run with: docker compose -f test-env/compose.yaml up -d --build).
+# Listens on 127.0.0.1:18473 only (an uncommon port, so a scan never lands on another local app by accident); the Kit's web and DAST checks point at it through .claude/dast-url.
+name: esd-motorsport-test
+services:
+  site:
+    build:
+      context: ..
+      dockerfile: test-env/Dockerfile
+    ports:
+      - '127.0.0.1:18473:8080'
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: 'no'
+    pids_limit: 100
+    mem_limit: 256m

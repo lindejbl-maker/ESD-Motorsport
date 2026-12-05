@@ -1,0 +1,2 @@
+# Local TEST deployment (test-env/compose.yaml). host.docker.internal lets the scanner containers reach the host.
+http://host.docker.internal:18473
