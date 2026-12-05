@@ -66,4 +66,11 @@ Registrar + DNS, no records) come from the owner's OTHER session, unverified her
 Cloudflare proxy status is per record, so "DNS-only mode" with no records means nothing yet; Cloudflare Registrar forces Cloudflare DNS.
 Round 2 PASS: s1/s7 now attributed. Residual nit: s6 says "registrar and DNS host outside Google" unhedged (points to s8). When the
 domain gets attached later, re-check s4/s8/s9 "not attached" lines are updated together and HSTS/headers re-verified on apex + www.
+Apex HSTS decision (2026-12-05, branch agent/apex-hsts-decision): apex redirect to www removed, apex serves site with max-age-only HSTS.
+Round 2 PASS (no Warnings). Open apex items: ZAP baseline, a read testssl grade, optional canonical tag. Watch for "had not finished"
+style claims beyond the verified fact ("no grade was read"), and alternatives stated as definite ("would need") where earlier text hedged.
+Recurring in these note edits: when text is deleted, grep the note for cross-references to it (round 1: s8 "Date header quoted
+in section 4" left dangling); compare the Status line, s8 "Still to do" and s9 "Still open" lists item by item; flag s9 lines
+that describe a review of the PR being written ("its review record is on that PR's page") as future-event claims.
+PR #21 PR-diff review (2026-12-05, PASS, no Warnings): suggestions only (line 70 hedge, "had not finished", s7 residual heading, "first visit" scope).
 For PR reviews (`prepare-review.sh --pr N`) security-sensitive.txt is computed from the empty staged diff, so check .claude/security-paths against the PR's files yourself (docs/security/ matches).
