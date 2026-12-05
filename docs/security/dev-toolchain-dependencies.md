@@ -52,12 +52,12 @@ All are `devDependencies` and the package is `"private": true`: vitest, @vitest/
 
 - `npm audit` currently reports 5 moderate findings, all in the Stryker chain through `typed-rest-client` and `qs`. Accepted for now: dev-only, not reachable from outside. Revisit when Stryker publishes a fix.
 - The supply-chain scan reports 6 Medium findings (`qs` and `minimatch`, dev-only). They are recorded with a reason and a revisit date of 2027-03-04 in `osv-scanner.toml`.
-- Licences: MPL-2.0 (`lightningcss` and its platform packages) and CC-BY-4.0 (`caniuse-lite`) are allowed by package name in `.claude/licence-allow`. Dev-only and not distributed; MPL-2.0 is file-level copyleft. Adrian Linde to confirm this licence decision.
+- Licences: MPL-2.0 (`lightningcss` and its platform packages) and CC-BY-4.0 (`caniuse-lite`) are allowed by package name in `.claude/licence-allow`. Dev-only and not distributed; MPL-2.0 is file-level copyleft. Accepted by Adrian Linde on 2026-12-05. The alternatives (drop mutation testing to remove `caniuse-lite`; swap the test runner to remove `lightningcss`) were declined as disproportionate. The allowance is by package name and skips the licence check for those packages entirely, so a later licence change in them would not be flagged; re-check when upgrading them.
 - Mutation-testing tooling pulls in older helper packages (`des.js`, `js-md4`, `tunnel`), also dev-only.
 
 ## 8. Open questions
 
-- Does the deployment pipeline (GCP) copy only the static files, never `node_modules`? To confirm when it exists.
+- Answered 2026-12-05: the Cloud Run image (`deploy/Dockerfile`) copies only the nginx config, `index.html`, `script.js`, `styles.css` and `assets/`, and `.dockerignore` is an allow-list, so `node_modules` never reaches production. This holds as long as the image-based deploy in `cloud-run-deployment.md` is used; a source-based deploy is forbidden there because it would bypass the Dockerfile.
 
 ## 9. Review
 

@@ -40,12 +40,12 @@ The commands that deploy this must do all of the following; this note is only tr
 - Keep the Artifact Registry repository private: no `allUsers` reader binding.
 - Create no service account keys. Deploys use the owner's own `gcloud auth login`. No key or credential file goes into the repo.
 - Add no IAM members besides the owner.
-- Create a billing budget alert for the project.
+- Create a billing budget alert for the project. Done 2026-12-05: "ESDMotorsport monthly budget", USD 10 a month, scoped to this project only, alerts at 50%, 90% and 100% to the billing account admins. It alerts only; it does not stop spending. The instance cap limits compute cost, but per-request and network egress charges still grow with traffic, so the alert is the signal to act (lower max-instances or add Cloud Armor).
 - After deploy, check headers (including HSTS) and TLS on the live https URL.
 
 ## 5. Abuse cases
 
-- Attacker floods the URL: capped instances limit the bill; consider Cloud Armor if traffic becomes hostile.
+- Attacker floods the URL: capped instances limit compute cost, but request and egress charges still grow; the budget alert is the signal, and Cloud Armor is the next step if traffic becomes hostile.
 - Attacker tries script injection: CSP `script-src 'self'`, no inline script, nosniff, frame-ancestors none.
 - Attacker with a leaked owner login: out of scope for the repo; enable 2-step verification.
 
