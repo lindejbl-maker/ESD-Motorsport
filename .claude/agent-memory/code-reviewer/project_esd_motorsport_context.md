@@ -60,4 +60,10 @@ Verify cited SHAs without a shell: `.git/logs/HEAD` (plain-text reflog: commits,
 Reflog epoch -> UTC: 2026-12-04T00:00Z = 1796342400 (add 86400/day). PR #7 rounds = 5 defect timestamp groups (08:23/27/29/33/35)
 + a passing 6th. PR bodies are NOT in the repo (pr-N.diff has no body), so "the PR body states" claims are unverifiable here; accept if attributed.
 Threat-note s9 records were finalised in round 3 (2026-12-05, branch agent/threat-note-signoffs) with PASS.
+Custom domain (2026-12-05, branch agent/domain-com-notes): esdmotorsport.com (NOT .co.za). Registrar/DNS facts (Cloudflare
+Registrar + DNS, no records) come from the owner's OTHER session, unverified here: flag any line stating registration, registrar,
+"does not resolve" or attachment as fact without attribution (s8 attributes it; s1 Change line/s7 did not in round 1).
+Cloudflare proxy status is per record, so "DNS-only mode" with no records means nothing yet; Cloudflare Registrar forces Cloudflare DNS.
+Round 2 PASS: s1/s7 now attributed. Residual nit: s6 says "registrar and DNS host outside Google" unhedged (points to s8). When the
+domain gets attached later, re-check s4/s8/s9 "not attached" lines are updated together and HSTS/headers re-verified on apex + www.
 For PR reviews (`prepare-review.sh --pr N`) security-sensitive.txt is computed from the empty staged diff, so check .claude/security-paths against the PR's files yourself (docs/security/ matches).
