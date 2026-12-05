@@ -2,7 +2,7 @@
 
 - **Change:** adds `test-env/` (nginx container serving the static site on 127.0.0.1:18473), a `.dockerignore`, `.claude/dast-url` and `.claude/dast-active`, an identity-header guard for the active scan (`.claude/dast-identity`), and turns on the Kit's web-hygiene and DAST checks (ZAP baseline, ZAP active scan, Nuclei, testssl) against that container.
 - **Author / date:** Claude Code with Adrian Linde, 2026-12-04
-- **Status:** draft (section 9 to be filled in by the reviewer)
+- **Status:** reviewed (see section 9); owner acceptance not recorded
 
 ## 1. What is protected
 
@@ -62,4 +62,10 @@ Worst case is someone copying the DAST URL file to a real host and running the a
 
 ## 9. Review
 
-To be recorded by the reviewer.
+Recorded 2026-12-05 from the review history. This section is a factual record; it is not the review marker the Kit's gates read.
+
+- **Reviewer:** the `code-reviewer` agent (pinned to `claude-opus-5-5` in `.claude/agents/code-reviewer.md`), reviewing as an attacker, with the verdict recorded by the review recorder. No record here confirms which model actually ran.
+- **Change reviewed:** PR #4 (merge commit `3803873`, 2026-12-05): the `test-env/` container and the web and DAST checks. The reviewer's findings are logged in `.claude/defects.jsonl` (entries 20 to 24, dated 2026-12-04: an unverified scan-target identity, a spider-cap description that did not match the code, an end-of-life base image tag, a host-parsing bypass in the allow-list check, and a fail-open guard on an empty identity). The PR does not record the number of rounds, and none is claimed here.
+- **Scan results recorded in the PR:** security headers, ZAP baseline, ZAP active scan (140 pass, 0 fail; the PR counts 2 low-risk alerts, which are the 403-bypass attempt on two URLs described in section 7), Nuclei and testssl all exited 0 against the test container.
+- **Known limits:** the active scan only targets the test container (an identity-header check makes it fail closed); scanner images are not pinned to digests, which is accepted in section 7; testssl has nothing to test over plain http. The test container is not production: see `firebase-hosting.md` for the live host. Check 13 compares the headers configured in `firebase.json` to this copy's `nginx.conf` (minus X-Test-Env); Firebase also adds HSTS itself, and the check guards against accidental drift only.
+- **Owner acceptance:** not recorded. Adrian Linde to confirm.

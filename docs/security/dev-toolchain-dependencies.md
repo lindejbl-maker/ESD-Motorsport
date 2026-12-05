@@ -2,7 +2,7 @@
 
 - **Change:** adds a `package.json` and lockfile with development-only tooling (Vitest, jsdom, ESLint, Prettier, Playwright, Stryker) for tests and quality checks of the static site.
 - **Author / date:** Claude Code with Adrian Linde, 2026-12-04
-- **Status:** reviewed
+- **Status:** reviewed (see section 9); owner acceptance recorded only for the licence allowance
 
 ## 1. What is protected
 
@@ -61,4 +61,12 @@ All are `devDependencies` and the package is `"private": true`: vitest, @vitest/
 
 ## 9. Review
 
-To be recorded by the reviewer.
+Recorded 2026-12-05 from the review history. This section is a factual record; it is not the review marker the Kit's gates read.
+
+- **Reviewer:** the `code-reviewer` agent (pinned to `claude-opus-5-5` in `.claude/agents/code-reviewer.md`), reviewing as an attacker, with the verdict recorded by the review recorder. No record here confirms which model actually ran.
+- **Change reviewed:** PR #3 (merge commit `2adb774`, 2026-12-04), which added the toolchain. The reviewer's findings are logged in `.claude/defects.jsonl` (entries 15 to 19, dated 2026-12-04; their `commit` field `6b9681c` is the HEAD when the review ran, not the PR head: a stale N/A decision, a missing threat note, a Critical quality gate that failed on the committed baseline, a wrong enforcement point in this note, and an incomplete accepted-risk register). The PR does not record the number of rounds, and none is claimed here. The PR body states that the slow checks passed on `6b9681c`, which is before the PR head `d54ee67` that turned on the dependency-audit and supply-chain checks; no record here shows those checks passing on `d54ee67`.
+- **Later edits:** PR #9 recorded the licence acceptance and the production image contents (section 7 and section 8). Two review rounds, the second returning PASS.
+- **Owner decision recorded in section 7:** the licence allowances for `lightningcss` (MPL-2.0) and `caniuse-lite` (CC-BY-4.0), accepted by Adrian Linde on 2026-12-05. This is the only acceptance in this note that names the owner.
+- **Other accepted risks in section 7** (the `npm audit` findings, the supply-chain findings with a revisit date of 2027-03-04, the older mutation-testing helper packages) are recorded there without owner attribution. Owner acceptance of those is not recorded.
+- **Known limit:** the licence allowance is by package name, so a later licence change in those packages would not be flagged; re-check on upgrade.
+- **Owner acceptance of the note as a whole:** not recorded beyond the licence allowance. Adrian Linde to confirm.

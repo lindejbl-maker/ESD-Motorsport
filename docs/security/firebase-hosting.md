@@ -2,7 +2,7 @@
 
 - **Change:** moves production hosting from the Cloud Run service `esd-motorsport` (africa-south1, nginx image) to Firebase Hosting in the existing Google Cloud project `esdmotorsport-prod`. Firebase Hosting serves the static files directly, with the security headers set in `firebase.json`. The custom domain esdmotorsport.co.za is to be registered by the owner at a South African registrar, with DNS pointed at Firebase.
 - **Author / date:** Claude Code with Adrian Linde, 2026-12-05
-- **Status:** draft (section 9 to be filled in by the reviewer)
+- **Status:** reviewed (see section 9); owner acceptance not recorded; custom domain still to be verified
 
 ## 1. What is protected
 
@@ -70,4 +70,12 @@ This note is only true if the deploy does all of the following:
 
 ## 9. Review
 
-To be recorded by the reviewer.
+Recorded 2026-12-05 from the review history. This section is a factual record; it is not the review marker the Kit's gates read.
+
+- **Reviewer:** the `code-reviewer` agent (pinned to `claude-opus-5-5` in `.claude/agents/code-reviewer.md`), reviewing as an attacker, with the verdict recorded by the review recorder. No record here confirms which model actually ran.
+- **Change reviewed:** PR #11 (merge commit `edb94d8`). Four review rounds on the staged diff; the final staged round and the PR review on head `5170ac5` returned PASS. Warnings found and fixed along the way (`.claude/defects.jsonl`, entries 41 to 43): the publish root was not pinned by the parity check; the note overclaimed what the live header check verifies; the deploy mixed committed and uncommitted inputs with no deploy-time guard.
+- **Later edits:** PR #13 (merge commit `e1b6a2f`) recorded the first live verification and the HSTS finding. Two review rounds: the first found the HSTS result stated more broadly than tested (web.app only; logged as entry 44) and it was fixed; the second returned PASS.
+- **First release:** 2026-12-05 to `esdmotorsport-prod.web.app`; the build guard requires HEAD to equal `origin/main`. Live check (session record only; the raw output is not stored): all seven `firebase.json` headers present with exact values on a page and on a 404, one HSTS header; testssl 3.2 grade A+; ZAP baseline 0 failures. Details and limits are in section 8.
+- **Known limits:** HSTS is verified on web.app only, not on the custom domain (which does not exist yet); the deploy guard lives in `firebase.json`, so a deliberate local edit can bypass it, and the backstop is PR review; the active ZAP scan was not run against the live site; the raw scan output is not stored in the repo.
+- **Still open before this note is closed out:** the custom domain and its re-verification, and retiring the Cloud Run service.
+- **Owner acceptance:** not recorded. Adrian Linde to confirm.
