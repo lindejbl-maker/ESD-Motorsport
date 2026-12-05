@@ -5,8 +5,13 @@
 26-trufflehog.slow.sh 7e7cd96bbebb1ccc48d977a8ec247503a7d3c4504bbc7d8d3517c0f45ad3eb9b trufflehog.slow.sh
 27-sast-plus.slow.sh c9033ee498b6e48716a585ca5674e75938220f416608b751c59d24904921f36f sast-plus.slow.sh
 28-security-scan.slow.sh 4580a626c0bb1a6844381f20838ad93d6456ff3361c3cdcd9e5cbb7edd92800c security-scan.slow.sh
+29-dast-zap.slow.sh 1240dd82bf444369270c4306d82db6cd7d43ba4c7196cad584880ee4395a8438 zap-baseline.slow.sh
 30-e2e.slow.sh 7ee41d13dd2b8f83b6f8ec0e5220c74fac9e6334315624ebda298e025deb26e0 e2e-playwright.slow.sh
+31-dast-zap-full-api.slow.sh 74976a6b3af19a38b7c6ad71f0ae1c159b27e258c3294176530ec481df190bb4 zap-full-api.slow.sh
+32-nuclei.slow.sh ad870d906c6abe4ed38b404b4b074cb1152f0dcd8db712b8c31dae7cd173c071 nuclei.slow.sh
+33-testssl.slow.sh 2b9d4fa1a00cc4ac5c0c19ab299fa675bbadc42a7ee3965374f05051cb6250e6 testssl.slow.sh
 35-no-skipped-tests.slow.sh b39fa92e11a6e00315d14b147dff1b2f36e969f4877b50cb85024761875aa926 no-skipped-tests.slow.sh
+36-security-headers.slow.sh ce333ace02f5080f60b8dbf6e5e2081e8155b37b7e1e5728e12bb464e73b11a4 security-headers.slow.sh
 38-supply-chain.slow.sh ee1b55466b03b8d7e5f89ea4c31970d557535d3190dd1efbf5ddd99c4e411cd9 supply-chain.slow.sh
 45-mutation.heavy.sh 299cc91bfa95b34401dd33c3a5b55b2aefdddccddd67080f657a8e44bf12152e mutation.heavy.sh
 46-mutation-fresh.slow.sh 159a21f5ffc472a4bb9f8f67f922c56bdbf7630b6d64e02962a1ee35c1e06077 mutation-fresh.slow.sh
@@ -21,3 +26,4 @@
 @security
 @slow-gate
 @supply-chain
+@web

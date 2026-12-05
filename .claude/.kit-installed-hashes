@@ -8,6 +8,7 @@
 .claude/ci-checks.d/28-security-scan.slow.sh 4580a626c0bb1a6844381f20838ad93d6456ff3361c3cdcd9e5cbb7edd92800c
 .claude/ci-checks.d/30-e2e.slow.sh 7ee41d13dd2b8f83b6f8ec0e5220c74fac9e6334315624ebda298e025deb26e0
 .claude/ci-checks.d/35-no-skipped-tests.slow.sh b39fa92e11a6e00315d14b147dff1b2f36e969f4877b50cb85024761875aa926
+.claude/ci-checks.d/36-security-headers.slow.sh ce333ace02f5080f60b8dbf6e5e2081e8155b37b7e1e5728e12bb464e73b11a4
 .claude/ci-checks.d/38-supply-chain.slow.sh ee1b55466b03b8d7e5f89ea4c31970d557535d3190dd1efbf5ddd99c4e411cd9
 .claude/ci-checks.d/40-defect-density-report.slow.sh 4671312bad1621b00f5fe0e1b814b2e987e8c0c1022337ecce9bfc8f544a9f23
 .claude/ci-checks.d/45-mutation.heavy.sh 299cc91bfa95b34401dd33c3a5b55b2aefdddccddd67080f657a8e44bf12152e
@@ -46,6 +47,7 @@ scripts/check-ratchets.sh 96455b59ae87d6553ac53c4abe85a6ca2e0e2379611ecdd1498b86
 scripts/check-secret-files.sh f1990c0581788b1d9100aef9d2405bbfd280e8ee7fc5ca85e591aeb2b683ddb4
 scripts/check-secrets-staged.sh f1d62d494e543aeeebec8cfee97a007daebd26b8cedfa47416e0b2890ee3a60d
 scripts/check-security-patterns.sh 22b8785520765f6f9e92e2b70a73750c4632b863431d6cd17a09a8b327c5b229
+scripts/check-sri.sh 36cb237a8b20071c2de9279ba4746f9147c34fed8ed37e30b28bbd6eadbf1b60
 scripts/ci-local.sh e453062d1c415974193976af9d64d02c6ab6567244a437032dcd593dbde3ad08
 scripts/defect-density.sh 45130502cf46e603e9b6a0e3d2f00ed51f00e82903b609ca667acf150cab92fe
 scripts/density-trend-audit.sh 7dd2f6dc5173895571ee53a16fa85a85d48f6bab8c6bce4c310a5240cf0fb2ae
