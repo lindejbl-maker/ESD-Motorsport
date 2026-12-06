@@ -127,3 +127,17 @@ retry; exit 3 is ZAP's generic "other failure" (also start/target errors), so "t
 ZAP check .claude/ci-checks.d/31-dast-zap-full-api.slow.sh matches NO security-paths regex (no OWASP lines). PR #34 (2026-12-06, head
 42c0566, PASS): retry-once on exit 3 only; zap_rc 0/2/other unchanged; OOMKilled=true seen once, cause not understood. Open nit: the
 dast-identity probe is not re-run before the retry attempt. For retry loops check `A && B || break` precedence and which rc reaches zap_rc.
+PR #32 (2026-12-06, agent/defect-log-data, head 438a6a1, PASS): defect-log + memory only, 3 appended lines (2 db31c9b, 1 5a20cf1). Merge-in-main branches: pr-N.diff vs main shows only data files.
+Memory file is getting repetitive (ZAP facts stated 3x): consolidate on next edit.
+Registrar note (2026-12-06, branch agent/registrar-check, PASS w/ Warning): dashboard showed 2FA Inactive, auto-renew off, expiry 2027-12-05,
+transfer Unlock disabled by 60-day new-registration rule. Edit updated Status/s5/s8 Still to do/s9 but LEFT STALE "registrar 2SV/lock
+unconfirmed" in s4 Deploy req (~l43), s6 (~l56), s8 registrar bullet (~l69), dated s8 DNS bullet (~l72). Always grep the WHOLE note for the
+old wording of a closed/changed item, not just the three open lists.
+Round 2 (2026-12-06) PASS w/ Warning: 4 stale lines fixed, but s4 "Domain or DNS takeover ->" mitigation line (~l30, unchanged) still lists
+"registrar account with 2-step verification, registrar lock on" as the control with no note it is absent. Also grep s4 "what stops it"
+mitigations (not only status wording) when a finding shows a control missing. Nit: s4/s6 "blocked only by the 60-day rule" overstates.
+Round 3 (2026-12-06) PASS, no Warnings: s4 l30 now notes 2SV/lock not shown in place; whole-note grep clean. Open lists (Status, s8
+Still to do, s9) agree: extra CAA CAs, turn on registrar 2SV, re-check transfer lock after 60 days (~2027-02), auto-renew decision, owner acceptance.
+PR #35 (2026-12-06, agent/registrar-check, head 4de4fae, PASS no Warnings): registrar dashboard read: 2FA Inactive, auto-renew off, expiry
+2027-12-05, transfer Unlock disabled (60-day new-registration rule, not an owner lock), DNSSEC active, WHOIS redaction on. Open now = extra
+CAs decision, turn on registrar 2FA, re-check transfer lock after 60 days (~2027-02-03, no date recorded in note), auto-renew decision, owner acceptance.
