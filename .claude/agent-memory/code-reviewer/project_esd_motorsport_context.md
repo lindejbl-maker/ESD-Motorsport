@@ -97,3 +97,22 @@ Canonical deploy note (2026-12-06, branch agent/canonical-live, staged, PASS no 
 3b0d60b; live check = curl + text count on 3 hosts, a session record (no saved file). Open list now: CAA/DNSSEC, registrar 2SV/lock, owner acceptance.
 PR #27 (2026-12-06, canonical tag release note, head a346bba): PASS, no Warnings. Canonical tag closed as an open item; open now =
 CAA/DNSSEC, registrar 2SV+lock, owner acceptance. Recurring nit: live checks without saved output should say "session record".
+Defect-log PRs (agent/defect-log-N): check defects.jsonl hunk is pure append, 7 fields (date,severity,class,files,source,commit,kloc_at_fix), no dup (commit,class). These paths match no security-paths regex: no OWASP lines. PR #28 PASS.
+DNSSEC/CAA note (2026-12-06, branch agent/dnssec-note, round 1 PASS w/ 2 Warnings): owner enabled DNSSEC (DS key tag 2371 alg 13 seen at .com)
+and reports CAA pki.goog+letsencrypt.org, but dig saw NO CAA and NO DNSKEY even from Cloudflare NS, plus aa flag on 1.1.1.1/8.8.8.8 answers
+=> session DNS likely intercepted; flag notes that scope that doubt to public resolvers only. Also check "bullet above/below" cross-refs
+in s8 (Still to do sits BEFORE the state bullets). Open: CAA seen served, DNSSEC chain confirmed, registrar 2SV/lock, owner acceptance.
+Round 2 (2026-12-06) PASS, no Warnings: DoH (cloudflare-dns.com) showed DS 2371 + DNSKEY 256/257 with AD => DNSSEC closed (one resolver,
+once). DoH Cloudflare+Google: NO CAA (AD set on NODATA = authenticated absence). Open now: CAA served, registrar 2SV/lock, owner acceptance.
+PR #29 (2026-12-06, DNSSEC/CAA note, head b312074): PASS, no Warnings. DNSSEC closed (DS keytag 2371 alg 13, AD via Cloudflare DoH, one
+resolver once); CAA owner-reported (pki.goog, letsencrypt.org) but NOT seen served -> open now = CAA served, registrar 2SV+lock, owner
+acceptance. Session-machine dig is suspect (AA flag from 1.1.1.1/8.8.8.8: local interception), so only DoH counts. Saved scans show
+issuer GTS WR3 (pki.goog) on all hosts and "DNS CAA RR not offered" on apex/www; s4 line 30 "no extra records" rule predates CAA.
+CAA served (2026-12-06, branch agent/caa-served, staged, PASS no Warnings): dashboard showed only 3 records (owner's CAA report was wrong);
+session added CAA issue pki.goog + letsencrypt.org; Cloudflare then served 10 CAA (issue+issuewild for pki.goog, letsencrypt, comodoca,
+digicert, ssl.com; Cloudflare-added = inference). s4 rule now has a CAA exception. Open = decide on extra CAs, registrar 2SV+lock, owner
+acceptance. Residual nit: s8 line ~72 "holds exactly three records" (dated 2026-12-05 bullet) is now 5 records; check it on next edit.
+NOTE: .claude/security-paths line 5 `(^|/)security/` matches docs/security/*, so threat-note PRs need the top10 scorecard.
+PR #30 (2026-12-06, agent/caa-served, head 8cb6485 = merge of main/PR #31 into fe55de7; PASS both heads, no Warnings): DNSSEC confirmed in
+dashboard; session added CAA issue pki.goog + letsencrypt.org; 10 CAA served (Cloudflare adds comodoca/digicert/ssl.com, issue+issuewild).
+Open now: decide on extra CAs, registrar 2SV+lock, owner acceptance. pr-N.diff is overwritten per run: a re-review cannot byte-compare to the prior head's diff.
