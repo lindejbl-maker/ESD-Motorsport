@@ -73,4 +73,27 @@ Recurring in these note edits: when text is deleted, grep the note for cross-ref
 in section 4" left dangling); compare the Status line, s8 "Still to do" and s9 "Still open" lists item by item; flag s9 lines
 that describe a review of the PR being written ("its review record is on that PR's page") as future-event claims.
 PR #21 PR-diff review (2026-12-05, PASS, no Warnings): suggestions only (line 70 hedge, "had not finished", s7 residual heading, "first visit" scope).
+Close-out (2026-12-06, branch agent/close-out-docs): raw scans saved in docs/security/scans/2026-12-05/ (plain-text testssl, NO
+severity labels; files show BREACH "potentially NOT ok" and LUCKY13 "potentially VULNERABLE"), so "no HIGH or CRITICAL lines"
+is not provable from them (Warning round 1). Artifact Registry repo esd-site + SA esd-site-run deleted 2026-12-06; GCP SAs CAN be
+undeleted within 30 days, so flag "cannot be undone" for SAs. Open items left: CAA/DNSSEC, canonical tag, registrar 2SV/lock, owner acceptance.
+Round 2 (2026-12-06): the fixes were only in the WORKING TREE (unstaged.diff), not staged. Always diff the claimed fix against
+staged.diff vs unstaged.diff (git status "MM"/"AM" = unstaged edits on top). Residual: the "no HIGH" caveat is scoped to the s8 custom-domain
+bullet; s4 line ~28 and the s8 web.app bullet still state it bare (README disclaims it globally). apex-before testssl has no BREACH line (301).
+Round 3 (2026-12-06): staged now, PASS, no Warnings. Caveats in s4/s8 web.app/s8 custom-domain; SA "may be restorable". Scan facts:
+web.app testssl score 96 (www/apex 93); web.app testssl + zap files end with wrapper `exit=` lines; scans show issuer GTS WR3.
 For PR reviews (`prepare-review.sh --pr N`) security-sensitive.txt is computed from the empty staged diff, so check .claude/security-paths against the PR's files yourself (docs/security/ matches).
+PR #25 (2026-12-06, close-out docs): raw scans saved in docs/security/scans/2026-12-05/ (4 testssl, 3 ZAP; web.app files end with
+wrapper `exit=N` lines). Saved scans cover testssl+ZAP only, NOT the curl header/404/HSTS-count checks: flag citations of the scan
+folder for those. AR repo esd-site + SA esd-site-run deleted 2026-12-06 (session record). Open list now: CAA/DNSSEC, canonical tag, registrar 2SV/lock.
+PR #25 follow-up (2026-12-06, staged): s9 First release now separates scan files from session-only header/HSTS checks; README notes
+wrapper exit= lines (only testssl-web-app exit=0, zap-baseline-web-app exit=2) and no testssl version banner in any file. PASS, no Warnings.
+Canonical tag (2026-12-06, branch agent/canonical-tag): index.html gets `<link rel="canonical" href="https://esdmotorsport.com/">` (apex).
+Threat note s1 line 5, s4 line 28 ("has not been made"), s8 line 76, s9 line 92 deliberately left open until after deploy: when the
+follow-up lands, check all FOUR lines change together. Site-only html change: security-sensitive.txt empty, no OWASP lines. PASS.
+PR #26 (2026-12-06, canonical tag to https://esdmotorsport.com/ in index.html, PASS): no CSP/allow-list impact (rel=canonical is not fetched;
+build-hosting-dir FILES already has index.html); no .github/ so merge never deploys. Follow-up: after deploy, threat note "optional canonical link tag" items (Status, s8, s9) must close together.
+Canonical deploy note (2026-12-06, branch agent/canonical-live, staged, PASS no Warnings): all four lines closed together; deployed from
+3b0d60b; live check = curl + text count on 3 hosts, a session record (no saved file). Open list now: CAA/DNSSEC, registrar 2SV/lock, owner acceptance.
+PR #27 (2026-12-06, canonical tag release note, head a346bba): PASS, no Warnings. Canonical tag closed as an open item; open now =
+CAA/DNSSEC, registrar 2SV+lock, owner acceptance. Recurring nit: live checks without saved output should say "session record".
