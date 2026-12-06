@@ -61,7 +61,12 @@ if [ -f .claude/dast-active ]; then
     curl -sS -I --max-time 15 "$PROBE" 2>/dev/null | tr -d '\r' | grep -iFxq "$ID" || fail "refusing the ACTIVE scan: $PROBE did not send the identifying header '$ID' (is the test container up, and is it the only thing on that port?)"
   fi
   echo "dast-zap: ZAP FULL ACTIVE scan of $URL (this sends attack traffic)"
-  docker run --rm -v "$WORK:/zap/wrk:rw" -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py -t "$URL" -m 5
+  # kit-local: -silent keeps ZAP from auto-updating its add-ons at startup. In four local runs on 2026-12-06 the daemon
+  # installed new add-ons (ascanrules, pscanrules, ...) seconds after starting and was gone when the active scan began
+  # (connection reset / refused on the ascan status poll), so the check failed; with -silent the check passed once. The
+  # add-on update is the likely cause, not a proven one. Without auto-update the scan rules are the ones in the image,
+  # so --pull always refreshes the image on every run to keep them current.
+  docker run --pull always --rm -v "$WORK:/zap/wrk:rw" -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py -t "$URL" -m 5 -z "-silent"
   zap_rc "full scan" $?
 fi
 [ "$FAILED" -eq 0 ] || exit 1
