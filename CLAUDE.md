@@ -6,8 +6,8 @@ permissions, migrations, infrastructure, CI workflows, dependency manifests, key
 - Before building a new endpoint, role, data store, integration, file upload or use of cryptography, write a short
   threat note in `docs/security/<change>.md` from `THREAT_NOTE_TEMPLATE.md`: what is protected, who can reach it,
   what could go wrong, what stops it. It takes minutes, and it is what the reviewer checks the code against.
-- The code-reviewer reviews such a change as an attacker would and ends with `SECURITY-VERDICT: PASS` or `FAIL`; the
-  harness records no review for it without that line. Never write a review marker yourself.
+- The reviewer lanes review such a change (the security lane as an attacker would) and end with
+  `SECURITY-VERDICT: PASS` or `FAIL`; the harness records no review for it without that line. Never write a review marker yourself.
 - `scripts/check-security-patterns.sh` refuses added lines with classic insecure patterns (certificate checks off,
   `shell=True`, a wildcard IAM action, `0.0.0.0/0`, `eval`, ...). If a line is genuinely safe, put
   `kit-security-ok: <a reason of at least 5 words>` on it; do not reword the code to slip past the pattern.
@@ -21,23 +21,31 @@ permissions, migrations, infrastructure, CI workflows, dependency manifests, key
   worktree (`isolation: "worktree"`), so no two agents share a working tree or index.
   Hand out disjoint files: two writers never touch the same files. The limit is
   this instruction, not a harness setting; nothing enforces it.
-- **Code reviewers: two SEPARATE Opus 5.5 agents, max 2 concurrent** — both are
-  `.claude/agents/code-reviewer.md` (pinned `model: claude-opus-5-5`), never a
-  differently named agent, because the review recorder only fires for that agent type.
-  Neither is one of the ten dev subagents.
+- **Code reviewers: three reviewer lanes, each a SEPARATE read-only Opus 5.5 agent, max 3
+  concurrent** — `code-reviewer` (correctness), `code-reviewer-security` (security) and
+  `code-reviewer-tests` (tests), defined in `.claude/agents/` and each pinned
+  `model: claude-opus-5-5`. `.claude/review-lanes` lists the required lanes (one per line:
+  correctness, security, tests). Never use a differently named agent, because the review
+  recorder only fires for these agent types. None of them is one of the ten dev subagents.
+  The lanes apply to commits only: the PR review before a merge is recorded for `code-reviewer`
+  alone (see the PR workflow policy).
 - **Worktree agents do not commit.** Every Kit hook runs against `$CLAUDE_PROJECT_DIR`,
   the main working tree: the reviewer is only ever given the main tree's staged diff, and
   the review marker is only recorded for it. So a dev subagent works and tests in its
   worktree, then its change is brought into the main working tree (cherry-pick or
-  merge), staged there, reviewed by `code-reviewer`, and committed from the main tree.
+  merge), staged there, reviewed by the three reviewer lanes, and committed from the main tree.
   A commit made inside a worktree is blocked by that worktree's own pre-commit hook; do
   not work around it (a human can record a review there with
   `scripts/record-review.sh --by-human`).
-- **Two reviewers share one marker, and the last one to finish wins.** If either returns
-  FAIL, fix the findings and re-run both before committing: a later PASS must not hide an
-  earlier FAIL. Run the two reviews one after the other when the marker matters, and
-  use the second reviewer as a second pass on a security-sensitive diff, not to
-  review different diffs at the same time.
+- **The lanes share one marker, written only when every lane has passed.** After staging,
+  start all three lane agents in ONE message so they run in parallel on the same staged
+  diff. The recorder keeps a per-lane record in `.claude/.review-lanes.d/` and writes the
+  commit marker only when every lane listed in `.claude/review-lanes` has a PASS for the
+  same diff; one lane's PASS on its own never writes it. A FAIL in any lane (or a lane that
+  ends without a verdict) voids every lane's record: fix the findings, re-stage and run all
+  three lanes again, so a later PASS cannot hide an earlier FAIL. The lane records are
+  one-shot, like the marker: the post-commit hook removes them. Do not run lanes on
+  different diffs at the same time.
 - **Never set `CLAUDE_CODE_SUBAGENT_MODEL` (or `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`).**
   Per the Claude Code subagent docs, `_FORCE=1` overrides every subagent's
   frontmatter — including the reviewer's Opus pin — and the plain variable
@@ -48,7 +56,8 @@ permissions, migrations, infrastructure, CI workflows, dependency manifests, key
   on the inherited model) and that a failed request can fail over to a configured
   fallback; they do not say what a misspelled or nonexistent ID in a subagent's `model:`
   does. So a stale, mistyped or blocked pin may quietly put the mandatory code reviewer
-  on a different model. When a newer Opus or Sonnet ships, bump the agent file and this section
+  on a different model. When a newer Opus or Sonnet ships, bump all three agent files
+  (`code-reviewer.md`, `code-reviewer-security.md`, `code-reviewer-tests.md`) and this section
   together and raise `.claude/model-pins.floor`; `scripts/check-model-pins.sh`
   exits non-zero when the pin or these versions fall behind it (the pre-commit
   hook and `scripts/ci-local.sh` run it). After changing a pin,
@@ -56,29 +65,31 @@ permissions, migrations, infrastructure, CI workflows, dependency manifests, key
 
 ## Code review policy
 
-All code changes go through the `code-reviewer` subagent before commit.
-Delegate to it after any Edit or Write, before staging.
+All code changes go through the reviewer lanes (`code-reviewer`, `code-reviewer-security`,
+`code-reviewer-tests`) before commit. Stage the change, then delegate to all three lanes
+in one message, after any Edit or Write.
 A PreToolUse hook blocks `git commit` when no matching review is on record —
-if you hit that block, run the reviewer rather than working around it.
+if you hit that block, run the reviewer lanes rather than working around it.
 
 The review marker is **one-shot**: a git `post-commit` hook deletes
 `.claude/.review-pass` after a successful commit, so every commit needs its
 own review. Don't expect a marker to carry over. A commit that fails leaves
 the marker in place.
 
-The reviewer only reports; it never edits your code. If it returns FAIL (or reports Critical
-issues), fix them yourself, re-stage, and run the reviewer again.
+The reviewers only report; they never edit your code. If any lane returns FAIL (or reports
+Critical issues), fix them yourself, re-stage, and run all three lanes again.
 
-Never write, edit or delete the review marker (`.claude/.review-pass`) or its proof
-yourself, and never run `scripts/record-review.sh`. The harness records a review when
-the `code-reviewer` subagent finishes with a PASS verdict; a hook blocks anything else.
-If the gate blocks you, run the reviewer — or tell the user, who can record a review
-from a terminal with `scripts/record-review.sh --by-human`.
+Never write, edit or delete the review marker (`.claude/.review-pass`), its proof or the
+lane records (`.claude/.review-lanes.d/`) yourself, and never run `scripts/record-review.sh`.
+The harness records a review when every lane has finished with a PASS verdict on the same
+staged diff; a hook blocks anything else. `.claude/review-lanes` is a gate file: ask the
+user before changing it. If the gate blocks you, run the reviewer lanes — or tell the user,
+who can record a review from a terminal with `scripts/record-review.sh --by-human`.
 
 ## Defect density policy
 
-Every Critical/Warning the code-reviewer reports is logged by the review
-recorder from the reviewer's `DEFECT:` lines (the reviewer has no shell): do
+Every Critical/Warning a reviewer lane reports is logged by the review
+recorder from the reviewer's `DEFECT:` lines (the reviewers have no shell): do
 not log those again by hand. Every production incident you log yourself:
 `scripts/log-defect.sh --severity ... --class ... --files ... --source incident`.
 Name the bug's CLASS (see DEFECT_DISCIPLINE.md Rule 1), not just the instance.

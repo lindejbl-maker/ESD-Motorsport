@@ -1,0 +1,1 @@
+- [Kit upgrade diffs](project_kit_upgrades.md) — judging Kit gate-script tests: tests/kit harness, void_lanes call sites, guard's two path lists

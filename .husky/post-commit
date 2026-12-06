@@ -4,3 +4,4 @@
 # marker in place; pre-commit has already checked it by now, so deleting here breaks nothing.
 rm -f .claude/.review-pass .claude/.review-pass.proof
 [ ! -e .claude/.review-pass ] || echo "⚠️  Could not delete .claude/.review-pass — remove it by hand." >&2
+rm -rf .claude/.review-lanes.d   # reviewer lanes (2.28.0): the per-lane records are one-shot too

@@ -1,4 +1,5 @@
 10-lint.sh 225b3d40db7800a919e40a21baf4d083363a6623447b73144e3247341b8fb72e lint.sh
+12-kit-advisory.sh fa25c043f45cdcc648300d10929e2424374b73fbb5a3c972b554bcb1bc2e97d4 kit-advisory.sh
 15-format.sh e95fcf9aef534b4643058c942136b39f80d0c1023a6791664ed5055acbba2822 format.sh
 20-coverage.slow.sh 74c03d0e9260f460343fe44e2784e9af75a6c72c9c5f1758448e1c33788749a3 coverage.slow.sh
 25-dependency-audit.slow.sh 3a13d26635a99c633a9ce3280a0ce806a2e0d56dedbc4a197f84aa31c98df047 dependency-audit.slow.sh

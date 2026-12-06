@@ -57,10 +57,11 @@ if [ "$HOOK" -eq 1 ]; then
   if ! command -v jq >/dev/null 2>&1; then
     # Without jq the call cannot be parsed: a crude look decides whether the code-reviewer is starting; if it is, the old input goes
     # (the reviewer then finds none and says so) instead of staying behind as if it were current.
-    printf '%s' "$INPUT" | grep -Eq '"subagent_type"[[:space:]]*:[[:space:]]*"code-reviewer"' && fail "jq is not installed, so the hook input cannot be read"
+    printf '%s' "$INPUT" | grep -Eq '"subagent_type"[[:space:]]*:[[:space:]]*"code-reviewer(-security|-tests)?"' && fail "jq is not installed, so the hook input cannot be read"
     exit 0
   fi
-  [ "$(printf '%s' "$INPUT" | jq -r '.tool_input.subagent_type // empty' 2>/dev/null)" = code-reviewer ] || exit 0
+  # the reviewer and its lane agents (2.28.0) each get fresh input: the files are written atomically, so lanes started together do not clash
+  case $(printf '%s' "$INPUT" | jq -r '.tool_input.subagent_type // empty' 2>/dev/null) in code-reviewer|code-reviewer-security|code-reviewer-tests) ;; *) exit 0 ;; esac
   # The PR number is not structured input: take it from the prompt when it names one ("PR 12", "PR #12", "pull request 12").
   PROMPT=$(printf '%s' "$INPUT" | jq -r '.tool_input.prompt // empty' 2>/dev/null)
   PR=$(printf '%s' "$PROMPT" | grep -oiE '(^|[^[:alnum:]])(pr|pull request)[[:space:]]*#?[0-9]+' | head -1 | grep -oE '[0-9]+$' || true)

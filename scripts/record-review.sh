@@ -67,6 +67,34 @@ KIT_DEFECT_PARSED
   done
 }
 MARKER=".claude/.review-pass"; PROOF=".claude/.review-pass.proof"
+# Reviewer lanes (2.28.0): .claude/review-lanes names the lanes a project requires (correctness = code-reviewer, security = code-reviewer-security,
+# tests = code-reviewer-tests), one per line. Absent or empty = single-lane mode (only code-reviewer counts). In lane mode each lane's PASS is kept as a
+# record in .claude/.review-lanes.d/<lane>; the marker is written only when every required lane has a record for the SAME staged-diff hash.
+LANE_FILE=".claude/review-lanes"; LANE_DIR=".claude/.review-lanes.d"; LANE_MODE=0; REQ=""; LANE=correctness
+load_lanes() { # sets REQ (space-separated, correctness first); returns 1 with LANE_ERR set when the file is unusable (fail closed)
+  REQ=""; LANE_ERR=""
+  [ -e "$LANE_FILE" ] || [ -L "$LANE_FILE" ] || return 0
+  if [ -L "$LANE_FILE" ] || [ ! -f "$LANE_FILE" ]; then LANE_ERR="$LANE_FILE is a symlink or not a regular file"; return 1; fi
+  [ -r "$LANE_FILE" ] || { LANE_ERR="$LANE_FILE is not readable"; return 1; }
+  local ln l seen=""
+  while IFS= read -r ln || [ -n "$ln" ]; do
+    l=$(printf '%s' "$ln" | sed 's/#.*//; s/^[[:space:]]*//; s/[[:space:]]*$//' | tr -d '\r')
+    [ -n "$l" ] || continue
+    case $l in correctness|security|tests) ;; *) LANE_ERR="$LANE_FILE names an unknown lane '$l' (known: correctness, security, tests)"; return 1 ;; esac
+    case " $seen " in *" $l "*) ;; *) seen="$seen $l" ;; esac
+  done < "$LANE_FILE"
+  [ -n "$seen" ] || return 0
+  REQ="correctness"   # always required when lanes are listed
+  for l in $seen; do [ "$l" = correctness ] || REQ="$REQ $l"; done
+  return 0
+}
+void_lanes() { # a FAIL in one lane voids every lane record for this diff
+  [ "$LANE_MODE" = 1 ] || return 0
+  rm -f "$MARKER" "$PROOF"   # also a marker another lane wrote after this run began
+  [ -L "$LANE_DIR" ] && return 0
+  local l; for l in correctness security tests; do rm -f "$LANE_DIR/$l" 2>/dev/null; done
+  return 0
+}
 staged_hash() { git diff --cached | shasum -a 256 | cut -d' ' -f1; }   # the one place that hashes the staged diff: plain `git diff --cached`, the text every gate hashes
 command -v shasum >/dev/null 2>&1 || { say "record-review: shasum is not installed, cannot hash the staged diff"; exit 1; }
 
@@ -91,12 +119,26 @@ if [ "${1:-}" = "--by-human" ]; then
   [ "$ANS" = "$WANT" ] || { say "record-review: not confirmed, nothing recorded"; exit 1; }
   [ "$(staged_hash)" = "$NOW_HASH" ] || { say "record-review: the staged diff changed while you were reviewing it - nothing recorded; review it again"; exit 1; }
   AGENT_TYPE=human; AGENT_ID="${USER:-unknown}"; TRANSCRIPT=""
+  { [ -L "$LANE_DIR" ] || [ ! -d "$LANE_DIR" ]; } || rm -f "$LANE_DIR/correctness" "$LANE_DIR/security" "$LANE_DIR/tests" 2>/dev/null   # a human's record is the full marker: pending lane records are cleared
 else
   command -v jq >/dev/null 2>&1 || { say "record-review: jq is not installed"; exit 1; }
   INPUT=$(cat)
   AGENT_TYPE=$(printf '%s' "$INPUT" | jq -r '.agent_type // empty' 2>/dev/null)
   rlog "record-review: hook input keys=$(printf '%s' "$INPUT" | jq -r 'keys|join(",")' 2>/dev/null) agent_type='${AGENT_TYPE:-empty}' agent_id='$(printf '%s' "$INPUT" | jq -r '.agent_id // "empty"' 2>/dev/null)' transcript_readable=$(t=$(printf '%s' "$INPUT" | jq -r '.agent_transcript_path // empty' 2>/dev/null); if [ -n "$t" ] && [ -r "$t" ]; then echo yes; else echo no; fi) last_line='$(printf '%s' "$INPUT" | jq -r '.last_assistant_message // empty' 2>/dev/null | awk 'NF{l=$0} END{print substr(l,1,80)}')'"
-  [ "$AGENT_TYPE" = code-reviewer ] || { KIT_EV=none say "record-review: not the code-reviewer subagent (agent_type='$AGENT_TYPE') - nothing recorded"; exit 0; }
+  case $AGENT_TYPE in
+    code-reviewer) LANE=correctness ;;
+    code-reviewer-security) LANE=security ;;
+    code-reviewer-tests) LANE=tests ;;
+    *) KIT_EV=none say "record-review: not the code-reviewer subagent (agent_type='$AGENT_TYPE') - nothing recorded"; exit 0 ;;
+  esac
+  # an unusable lanes file fails closed: any existing marker, its proof and the lane records go too, so an earlier PASS cannot outlive a run that is not recorded
+  load_lanes || { rm -f "$MARKER" "$PROOF"; { [ -L "$LANE_DIR" ] || [ ! -d "$LANE_DIR" ]; } || rm -f "$LANE_DIR/correctness" "$LANE_DIR/security" "$LANE_DIR/tests" 2>/dev/null; say "record-review: $LANE_ERR - nothing recorded, any marker removed (fail closed)"; exit 0; }
+  if [ -z "$REQ" ]; then
+    [ "$LANE" = correctness ] || { KIT_EV=none say "record-review: agent_type='$AGENT_TYPE' is not a required lane - nothing recorded"; exit 0; }
+  else
+    LANE_MODE=1
+    case " $REQ " in *" $LANE "*) ;; *) KIT_EV=none say "record-review: agent_type='$AGENT_TYPE' is not a required lane (required: $REQ) - nothing recorded"; exit 0 ;; esac
+  fi
   TRANSCRIPT=$(printf '%s' "$INPUT" | jq -r '.agent_transcript_path // empty')
   # Some Claude Code versions put the reviewer's final message in the hook input (last_assistant_message); others do
   # not, so fall back to the final assistant message in the subagent's own transcript. No message from either source
@@ -168,12 +210,12 @@ else
   fi
   case $VERDICT in
     "REVIEW-VERDICT: PASS") ;;
-    "REVIEW-VERDICT: FAIL") KIT_EV=fail say "record-review: the reviewer's verdict is FAIL - no marker recorded"; exit 0 ;;
+    "REVIEW-VERDICT: FAIL") void_lanes; KIT_EV=fail say "record-review: the reviewer's verdict is FAIL - no marker recorded"; exit 0 ;;
     *) if [ "$ACTIVE" != true ]; then
          say "Finish with a last line of exactly 'REVIEW-VERDICT: PASS' (no Critical issue left) or 'REVIEW-VERDICT: FAIL'. The harness records the review from that line; do not write any marker yourself."
          exit 2
        fi
-       say "record-review: the reviewer gave no verdict line - no marker recorded"; exit 0 ;;
+       void_lanes; say "record-review: the reviewer gave no verdict line - no marker recorded"; exit 0 ;;
   esac
   # A change that touches security-sensitive paths (.claude/security-paths, via scripts/security-sensitive.sh)
   # needs the reviewer's SECURITY-VERDICT line as well; without a PASS there is no marker.
@@ -208,20 +250,20 @@ else
             *) OW_BAD="$OW_BAD $n" ;;
           esac
         done
-        if [ -n "$OW_FAIL" ]; then KIT_EV=fail say "record-review: the OWASP scorecard has a FAIL ($OW_FAIL ) - no marker recorded"; exit 0; fi
+        if [ -n "$OW_FAIL" ]; then void_lanes; KIT_EV=fail say "record-review: the OWASP scorecard has a FAIL ($OW_FAIL ) - no marker recorded"; exit 0; fi
         if [ -n "$OW_BAD" ]; then
           if [ "$ACTIVE" != true ]; then
             say "The OWASP scorecard is incomplete:$OW_BAD. For a security-sensitive change add ten lines, one per line, each starting with the id (a leading bullet or number is accepted): 'OWASP A01: PASS|FAIL|N/A <evidence or reason>' through 'OWASP A10:' (see the security section of your instructions), then the SECURITY-VERDICT and REVIEW-VERDICT lines."
             exit 2
           fi
-          say "record-review: incomplete OWASP scorecard ($OW_BAD ) - no marker recorded"; exit 0
+          void_lanes; say "record-review: incomplete OWASP scorecard ($OW_BAD ) - no marker recorded"; exit 0
         fi ;;
-      "SECURITY-VERDICT: FAIL") KIT_EV=fail say "record-review: the reviewer's security verdict is FAIL - no marker recorded"; exit 0 ;;
+      "SECURITY-VERDICT: FAIL") void_lanes; KIT_EV=fail say "record-review: the reviewer's security verdict is FAIL - no marker recorded"; exit 0 ;;
       *) if [ "$ACTIVE" != true ]; then
            say "This change touches security-sensitive files ($(bash scripts/security-sensitive.sh | head -3 | tr '\n' ' ')...). Do the security review and add a line exactly 'SECURITY-VERDICT: PASS' or 'SECURITY-VERDICT: FAIL' before the REVIEW-VERDICT line. The harness records no review without it."
            exit 2
          fi
-         say "record-review: no SECURITY-VERDICT line for a security-sensitive change - no marker recorded"; exit 0 ;;
+         void_lanes; say "record-review: no SECURITY-VERDICT line for a security-sensitive change - no marker recorded"; exit 0 ;;
     esac
   fi
   [ -n "$AGENT_ID" ] || { say "record-review: hook input has no agent_id - no marker recorded"; exit 0; }
@@ -238,9 +280,39 @@ HASH=${NOW_HASH:-}
 case "$HASH" in *[!0-9a-f]*|"") HASH="" ;; esac
 [ "${#HASH}" -eq 64 ] || { say "record-review: could not hash the staged diff"; exit 1; }
 mkdir -p .claude
+LANES_LINE=""
+if [ "$LANE_MODE" = 1 ]; then
+  # Keep this lane's PASS as a record, then write the marker only when every required lane has a record for THIS staged-diff hash.
+  { [ -L "$LANE_DIR" ] || { [ -e "$LANE_DIR" ] && [ ! -d "$LANE_DIR" ]; }; } && { say "record-review: $LANE_DIR is a symlink or not a directory - nothing recorded (fail closed)"; exit 0; }
+  mkdir -p "$LANE_DIR" 2>/dev/null; [ -d "$LANE_DIR" ] && [ ! -L "$LANE_DIR" ] || { say "record-review: cannot create $LANE_DIR - nothing recorded"; exit 0; }
+  for l in $REQ; do   # a record for another diff is stale: it does not count and goes when a newer record is written
+    [ "$l" = "$LANE" ] && continue
+    [ -f "$LANE_DIR/$l" ] && [ "$(sed -n 's/^diff_sha256=//p' "$LANE_DIR/$l" | head -1)" != "$HASH" ] && rm -f "$LANE_DIR/$l"
+  done
+  LTMP="$LANE_DIR/.$LANE.$$.tmp"
+  { echo "version=1"; echo "lane=$LANE"; echo "diff_sha256=$HASH"; echo "agent_type=$AGENT_TYPE"; echo "agent_id=$AGENT_ID"
+    echo "transcript=$TRANSCRIPT"; echo "recorded_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"; } > "$LTMP" && mv -f "$LTMP" "$LANE_DIR/$LANE" || { rm -f "$LTMP"; say "record-review: could not write the lane record for $LANE - nothing recorded"; exit 0; }
+  MISSING=""
+  for l in $REQ; do
+    if [ -f "$LANE_DIR/$l" ] && [ ! -L "$LANE_DIR/$l" ] && [ "$(sed -n 's/^diff_sha256=//p' "$LANE_DIR/$l" | head -1)" = "$HASH" ]; then :; else MISSING="$MISSING $l"; fi
+  done
+  if [ -n "$MISSING" ]; then
+    rlog "record-review: lane $LANE passed (diff ${HASH%${HASH#????????}}); still waiting for:$MISSING"
+    kit_event gate.review-recorder pass "lane $LANE passed; waiting for:$MISSING"
+    echo "record-review: lane $LANE passed (diff ${HASH%${HASH#????????}}); no marker yet, still waiting for lanes:$MISSING"
+    exit 0
+  fi
+  LANES_LINE=$(printf '%s' "$REQ" | tr ' ' ',')
+fi
 { echo "version=1"; echo "diff_sha256=$HASH"; echo "agent_type=$AGENT_TYPE"; echo "agent_id=$AGENT_ID"
-  echo "transcript=$TRANSCRIPT"; echo "recorded_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"; } > "$PROOF"
+  echo "transcript=$TRANSCRIPT"; echo "recorded_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  if [ -n "$LANES_LINE" ]; then
+    echo "lanes=$LANES_LINE"
+    for l in $REQ; do echo "lane_${l}_agent_id=$(sed -n 's/^agent_id=//p' "$LANE_DIR/$l" | head -1)"; echo "lane_${l}_transcript=$(sed -n 's/^transcript=//p' "$LANE_DIR/$l" | head -1)"; done
+  fi; } > "$PROOF"
 printf '%s\n' "$HASH" > "$MARKER"
+# The lane records stay until the commit (the post-commit hook removes them; a newer diff makes them stale): a second recorder run for the same lane,
+# such as a hook matcher that fires twice, then finds every record again and writes the same marker instead of losing it.
 rlog "record-review: recorded ($AGENT_TYPE, diff ${HASH%${HASH#????????}})"
 kit_event gate.review-recorder pass "recorded a review ($AGENT_TYPE)"
 echo "record-review: recorded ($AGENT_TYPE, diff ${HASH%${HASH#????????}})"
