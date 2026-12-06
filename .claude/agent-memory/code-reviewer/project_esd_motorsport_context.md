@@ -116,3 +116,14 @@ NOTE: .claude/security-paths line 5 `(^|/)security/` matches docs/security/*, so
 PR #30 (2026-12-06, agent/caa-served, head 8cb6485 = merge of main/PR #31 into fe55de7; PASS both heads, no Warnings): DNSSEC confirmed in
 dashboard; session added CAA issue pki.goog + letsencrypt.org; 10 CAA served (Cloudflare adds comodoca/digicert/ssl.com, issue+issuewild).
 Open now: decide on extra CAs, registrar 2SV+lock, owner acceptance. pr-N.diff is overwritten per run: a re-review cannot byte-compare to the prior head's diff.
+ZAP full active check 31-dast-zap-full-api.slow.sh (2026-12-06, branch agent/zap-heap): .claude/ci-checks.d/ is NOT in security-paths
+(security-sensitive.txt empty, no OWASP lines). PR #31 added -silent/--pull always (add-on update theory); still failed once; now
+-z "-silent -Xmx3g" (heap theory, hedged as suspected). PASS. For such edits check gating lines 49-62 untouched and comments stay hedged.
+ZAP full active scan check (.claude/ci-checks.d/31-...slow.sh, kit-local owned): script is `set -u` only (no -e), so `$?` capture is safe.
+2026-12-06 branch agent/zap-retry: exit 3 retried once (OOMKilled seen in ONE inspected run, cause unknown). ci-checks.d edits
+leave security-sensitive.txt empty. Watch comment/log wording that generalises one inspected run to all exit 3s.
+Round 2 PASS (wording hedged: "two runs failed", "one inspected run OOMKilled"). Open optional nits: no identity re-probe before the
+retry; exit 3 is ZAP's generic "other failure" (also start/target errors), so "the scanner stopped" is slightly broad.
+ZAP check .claude/ci-checks.d/31-dast-zap-full-api.slow.sh matches NO security-paths regex (no OWASP lines). PR #34 (2026-12-06, head
+42c0566, PASS): retry-once on exit 3 only; zap_rc 0/2/other unchanged; OOMKilled=true seen once, cause not understood. Open nit: the
+dast-identity probe is not re-run before the retry attempt. For retry loops check `A && B || break` precedence and which rc reaches zap_rc.
