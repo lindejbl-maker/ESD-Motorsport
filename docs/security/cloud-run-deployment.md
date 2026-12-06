@@ -2,7 +2,7 @@
 
 - **Change:** adds `deploy/` (Dockerfile and nginx config for the production image), a header-parity check, and deploys the static site to a new Google Cloud project (`esdmotorsport-prod`, region africa-south1) as a public Cloud Run service, with the image in Artifact Registry, billed to the owner's billing account.
 - **Author / date:** Claude Code with Adrian Linde, 2026-12-05
-- **Status:** reviewed (see section 9); owner acceptance not recorded; to be superseded by `firebase-hosting.md`
+- **Status:** reviewed (see section 9); owner acceptance not recorded; superseded by `firebase-hosting.md`; the Cloud Run service this note describes was deleted on 2026-12-05; this note is kept as a historical record
 
 ## 1. What is protected
 
@@ -71,5 +71,5 @@ Recorded 2026-12-05 from the review history. This section is a factual record; i
 - **Later edits:** PR #9 added the budget-alert line and corrected an overclaim about what the instance cap limits (compute cost, not request or egress charges). Two review rounds: the first returned a security-verdict FAIL for that overclaim (logged as a Warning, entry 40), and the second returned PASS.
 - **Not recorded here:** the post-deploy header and TLS check of the live Cloud Run URL. Nothing in this note proves it was done.
 - **Known limit:** the parity check guards against accidental drift, not a determined committer (see section 4).
-- **Superseded by:** `firebase-hosting.md` once production moves to Firebase Hosting. Until the Cloud Run service is retired, this note still describes a live origin.
+- **Superseded by:** `firebase-hosting.md`. Production moved to Firebase Hosting; the Cloud Run service was deleted on 2026-12-05, and its registry repository and service account on 2026-12-06 (see section 8 of `firebase-hosting.md`). This note no longer describes a live origin.
 - **Owner acceptance:** not recorded. Adrian Linde to confirm.
