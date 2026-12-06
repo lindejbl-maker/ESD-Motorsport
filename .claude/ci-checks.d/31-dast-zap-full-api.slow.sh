@@ -61,13 +61,20 @@ if [ -f .claude/dast-active ]; then
     curl -sS -I --max-time 15 "$PROBE" 2>/dev/null | tr -d '\r' | grep -iFxq "$ID" || fail "refusing the ACTIVE scan: $PROBE did not send the identifying header '$ID' (is the test container up, and is it the only thing on that port?)"
   fi
   echo "dast-zap: ZAP FULL ACTIVE scan of $URL (this sends attack traffic)"
-  # kit-local: -silent keeps ZAP from auto-updating its add-ons at startup; with it the rules are the ones in the image,
-  # so --pull always refreshes the image on every run. -Xmx3g raises the daemon heap above the 1 GB ZAP picked on
-  # 2026-12-06: with -silent alone the daemon still vanished mid-scan in one run (connection reset on the ascan status
-  # poll, no out-of-memory message in the output), so add-on updates were not the whole cause. A heap that is too small
-  # is the suspected cause, not a proven one.
-  docker run --pull always --rm -v "$WORK:/zap/wrk:rw" -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py -t "$URL" -m 5 -z "-silent -Xmx3g"
-  zap_rc "full scan" $?
+  # kit-local: -silent keeps ZAP from auto-updating its add-ons at startup, so the rules are the ones in the image and
+  # --pull always refreshes the image. -Xmx3g raises the daemon heap above the 1 GB ZAP picked. Neither stopped an
+  # intermittent failure: on 2026-12-06 the scan failed mid-way in two runs (exit 3, connection reset on the ascan status
+  # poll). The one failed run kept for inspection showed Docker's OOMKilled=true, about 28 s after its last scan log line
+  # (the browser-based DOM XSS rule's reaper thread starting). The memory spike behind it is not understood. Exit 3 is
+  # therefore retried once; any other result (0 pass, 2 warnings, 1 findings) is final, and a second exit 3 fails the check.
+  ZAP_RC=0
+  for ATTEMPT in 1 2; do
+    docker run --pull always --rm -v "$WORK:/zap/wrk:rw" -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py -t "$URL" -m 5 -z "-silent -Xmx3g"
+    ZAP_RC=$?
+    [ "$ZAP_RC" -eq 3 ] && [ "$ATTEMPT" -eq 1 ] || break
+    echo "dast-zap: full scan ended with exit 3 (the scanner stopped; one such failure was an out-of-memory kill), retrying once" >&2
+  done
+  zap_rc "full scan" "$ZAP_RC"
 fi
 [ "$FAILED" -eq 0 ] || exit 1
 echo "dast-zap: ok"
