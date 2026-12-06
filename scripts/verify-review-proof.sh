@@ -20,7 +20,7 @@ case "$CURRENT" in *[!0-9a-f]*|"") CURRENT="" ;; esac
 [ "$MARKED" = "$CURRENT" ] || fail "the staged changes differ from the reviewed ones."
 case "$(get agent_type)" in
   human) ;;
-  code-reviewer)
+  code-reviewer|code-reviewer-security|code-reviewer-tests)
     T=$(get transcript)
     { [ -n "$T" ] && [ -r "$T" ]; } || fail "the reviewer's transcript recorded in the proof is missing."
     [ -n "$(get agent_id)" ] || fail "the proof names no reviewer run (agent_id)." ;;

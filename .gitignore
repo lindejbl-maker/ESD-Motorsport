@@ -44,3 +44,5 @@ ui-debug.log
 firestore-debug.log
 database-debug.log
 pubsub-debug.log
+.claude/.review-lanes.d/
+.claude/.readiness*

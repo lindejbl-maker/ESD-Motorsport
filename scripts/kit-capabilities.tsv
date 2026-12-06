@@ -4,6 +4,9 @@ ci.secret-files	ci	Secret files	ci	DEFAULT	scripts/check-secret-files.sh	-	1	No 
 ci.ratchets	ci	Ratchets	ci	DEFAULT	scripts/check-ratchets.sh	-	0	No staged loosening of the density threshold, Stryker break or coverage floor without a waiver
 ci.focused-tests	ci	Focused tests	ci	DEFAULT	scripts/check-focused-tests.sh	-	0	No .only or fit, and no assertion-free test file
 ci.file-size	ci	File size	ci	DEFAULT	scripts/check-file-size.sh	-	0	No new or growing source file over the line limit (a ratchet)
+ci.audit-freshness	ci	Audit freshness	ci	DEFAULT	scripts/check-audit-freshness.sh	-	0	An audit recorded in .claude/audit-cadence that is overdue fails (a repo that opted in fails without the file; otherwise a visible skip)
+ci.pr-template	ci	PR template present	ci	DEFAULT	scripts/check-pr-template.sh	-	0	A repository with a github.com remote and no tracked pull request template gets a warning; it fails only when .claude/pr-template-required exists (install-agent-governance-kit.sh --pr-template writes the Kit's)
+ci.allowlist-expiry	ci	Allowlist expiry	ci	DEFAULT	scripts/check-allowlist-expiry.sh	-	0	An accepted-finding, gitleaks or waiver allowlist entry past its expires: date fails; entries with no date are counted as a warning
 ci.tests-with-changes	ci	Tests with changes	ci	OPT-IN	scripts/check-diff-tests.sh	diff-tests	0	Changed source files need a changed test file
 ci.security-patterns	ci	Security patterns	ci	OPT-IN	scripts/check-security-patterns.sh	security	1	Refuses added lines with classic insecure patterns (certificate checks off, shell injection, wildcard IAM, open ingress, eval)
 ci.staged-secrets	ci	Staged secrets	ci	OPT-IN	scripts/check-secrets-staged.sh	secrets-plus	1	gitleaks over the staged changes at every commit; fails when gitleaks is missing
@@ -11,6 +14,7 @@ ci.personal-data	ci	Personal data	ci	OPT-IN	scripts/check-pii.sh	pii	1	Added ema
 ci.subresource-integrity	ci	Subresource integrity	ci	OPT-IN	scripts/check-sri.sh	web	1	An added external script or stylesheet needs integrity and crossorigin
 ci.new-dependencies	ci	New dependencies	ci	OPT-IN	scripts/check-new-dependencies.sh	supply-chain	0	Every new dependency needs a written note
 ci.tests	ci	Tests	ci	DEFAULT	scripts/detect-test-command.sh	-	0	The project's test command (.claude/test-command or detected from the manifest)
+ci.check-12-kit-advisory-sh	ci	Check 12-kit-advisory.sh	ci	DEFAULT	.claude/ci-checks.d/12-kit-advisory.sh	-	0	Runs the audit-freshness, PR-template and allowlist-expiry checks as one project check of ci-local.sh
 ci.check-10-lint-sh	ci	Check 10-lint.sh	ci	OPT-IN	.claude/ci-checks.d/10-lint.sh	lint	0	Whole-project lint and type-check at every commit
 ci.check-15-format-sh	ci	Check 15-format.sh	ci	OPT-IN	.claude/ci-checks.d/15-format.sh	format	0	Formatting check over the whole project
 ci.check-20-coverage-slow-sh	ci	Check 20-coverage.slow.sh	ci	OPT-IN	.claude/ci-checks.d/20-coverage.slow.sh	coverage	0	Coverage floor (slow check: pre-push and hosted CI)
@@ -56,6 +60,7 @@ gate.commit-msg	gate	Commit message check	commit-msg	OPT-IN	scripts/check-commit
 gate.post-commit	gate	Post-commit marker cleanup	post-commit	DEFAULT	.husky/post-commit	-	0	Consumes the one-shot review marker after a successful commit
 gate.diff-size	gate	Diff size warning	pre-commit	DEFAULT	scripts/check-diff-size.sh	-	0	Warns when a change is over the reviewable size band (the hard block is CI-only)
 gate.code-reviewer	gate	Code reviewer agent	manual	DEFAULT	.claude/agents/code-reviewer.md	-	0	The independent reviewer subagent, pinned to its own model, without a shell
+gate.review-lanes	gate	Reviewer lanes	hook:SubagentStop	OPT-IN	.claude/review-lanes	-	0	Parallel security and tests reviewer lanes: a commit needs every lane named in .claude/review-lanes to PASS the same staged diff
 gate.owasp-api	gate	OWASP API scorecard	hook:SubagentStop	OPT-IN	.claude/owasp-lists	owasp-api	0	Reviewer must answer every API1-API10 line for API changes
 gate.owasp-llm	gate	OWASP LLM scorecard	hook:SubagentStop	OPT-IN	.claude/owasp-lists	owasp-llm	0	Reviewer must answer every LLM01-LLM10 line for LLM-feature changes
 guard.lint-and-test	guard	Lint after edit	hook:PostToolUse	DEFAULT	scripts/lint-and-test.sh	-	0	Runs the project linter and type-check after every Edit or Write
@@ -73,6 +78,7 @@ kit.pr-diff	kit	PR diff	manual	IF-INSTALLED	scripts/pr-diff.sh	pr-workflow	0	Fet
 kit.pr-head	kit	PR head SHA	manual	IF-INSTALLED	scripts/pr-head.sh	pr-workflow	0	Prints the head commit of a PR as the host reports it
 kit.pr-open	kit	PR open	manual	IF-INSTALLED	scripts/pr-open.sh	pr-workflow	0	Opens a PR from the current branch
 kit.doctor	kit	Kit doctor	manual	DEFAULT	kit-doctor.sh	-	0	Reports and repairs drift between a project and the Kit; shows the option gaps
+kit.doctor-hosted-gates	kit	Doctor: hosted gates	manual	DEFAULT	kit-doctor.sh	-	0	kit-doctor.sh reports a GitHub repository with no workflow calling ci-local.sh, a workflow passing --with-slow, and (with gh) a default branch lacking required checks, a review or a force-push ban; otherwise CANNOT VERIFY
 kit.options	kit	Kit options	installer	DEFAULT	kit-options.sh	-	0	The Kit's option list, applicability checks and recorded decisions
 kit.installer-agent	kit	Agent governance installer	installer	DEFAULT	install-agent-governance-kit.sh	-	0	Installs the core gates, hooks, reviewer and the opt-in checks
 kit.installer-push-gate	kit	Push gate installer	installer	DEFAULT	install-push-gate-kit.sh	push-gate	0	Installs the push approval gate
@@ -81,6 +87,8 @@ kit.installer-infra-gate	kit	Infra gate installer	installer	DEFAULT	install-infr
 kit.installer-defect-density	kit	Defect density installer	installer	DEFAULT	install-defect-density-kit.sh	density	0	Installs the defect log, the density gate and the trend audit
 kit.run-record	kit	Run recorder	manual	DEFAULT	scripts/kit-run-record.sh	-	0	Records every function run with its latest and previous output (local, never read by a gate)
 kit.dashboard	kit	Run dashboard	manual	DEFAULT	scripts/kit-dashboard.sh	-	0	Renders this page: inventory, installed, ran, latest against previous
+kit.readiness	kit	Production readiness	manual	DEFAULT	scripts/kit-readiness.sh	-	0	Judges the 12 readiness criteria from recorded evidence: READY or NOT READY, with the next fix (writes .claude/.readiness)
+kit.loop	kit	Readiness loop	manual	DEFAULT	scripts/kit-loop.sh	-	0	Runs ci-local.sh then the readiness verdict, names the next fix, and repeats only when HEAD or the working tree changed
 kit.verify-release	kit	Release verifier	release	DEFAULT	maintainer/verify-release.sh	-	0	Maintainer check before a Kit release
 kit.test-suite	kit	Installer test suite	manual	DEFAULT	maintainer/test-kit-installers.sh	-	0	Regression suite for the installers and the gates
 kit.stock-hashes	kit	Stock hash builder	release	DEFAULT	maintainer/build-stock-hashes.sh	-	0	Builds the registry of stock script hashes used by the doctor
@@ -104,6 +112,7 @@ doc.owasp-map	doc	OWASP map	advisory	ADVISORY	-	-	0	OWASP_MAP.md: which Kit cont
 doc.adr	doc	Architecture decision records	advisory	ADVISORY	-	-	0	ADR_TEMPLATE.md: record hard-to-reverse decisions
 doc.pr-template	doc	PR template	advisory	ADVISORY	-	-	0	pr-template.md: checklist that is never parsed
 doc.ci-templates	doc	CI templates	advisory	TEMPLATE	-	-	0	CI_TEMPLATES.md: hosted pipeline snippets (enforced only with branch protection)
+doc.hosted-workflow	doc	Hosted gate workflow	advisory	TEMPLATE	-	-	0	CI_TEMPLATES.md 1a: a minimal GitHub Actions workflow whose only gate step is the plain ./scripts/ci-local.sh (--hosted-workflow writes it)
 doc.cost-gate	doc	Cost gate kit	advisory	TEMPLATE	-	cost-gate	0	cost-gate-kit.md: AWS cost guardrails, installed by hand
 doc.compatibility	doc	Compatibility notes	advisory	ADVISORY	-	-	0	COMPATIBILITY.md: supported shells, platforms and tools
 doc.enforcement-matrix	doc	Enforcement matrix	advisory	ADVISORY	-	-	0	ENFORCEMENT_MATRIX.md: what is documented against what actually blocks

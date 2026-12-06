@@ -86,6 +86,24 @@
             "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/record-pr-review.sh"
           }
         ]
+      },
+      {
+        "matcher": "code-reviewer-security",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/record-review.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "code-reviewer-tests",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./scripts/record-review.sh"
+          }
+        ]
       }
     ]
   }

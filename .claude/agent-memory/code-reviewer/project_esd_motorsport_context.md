@@ -1,6 +1,6 @@
 ---
 name: project-esd-motorsport-context
-description: What this repo is (static GCP-hosted site + AI Governance Kit 2.26.1) and which review findings recur in its Kit config, hosting/header-parity and site reformat reviews
+description: What this repo is (static GCP-hosted site + AI Governance Kit 2.26.1, upgrading to 2.28.0 with reviewer lanes) and which review findings recur in its Kit config, hosting/header-parity and site reformat reviews
 metadata:
   type: project
 ---
@@ -138,6 +138,26 @@ Round 2 (2026-12-06) PASS w/ Warning: 4 stale lines fixed, but s4 "Domain or DNS
 mitigations (not only status wording) when a finding shows a control missing. Nit: s4/s6 "blocked only by the 60-day rule" overstates.
 Round 3 (2026-12-06) PASS, no Warnings: s4 l30 now notes 2SV/lock not shown in place; whole-note grep clean. Open lists (Status, s8
 Still to do, s9) agree: extra CAA CAs, turn on registrar 2SV, re-check transfer lock after 60 days (~2027-02), auto-renew decision, owner acceptance.
+Kit upgrade 2.26.1 -> 2.28.0 (2026-12-06, branch agent/kit-2.28.0, correctness lane PASS w/ 1 Warning): adds reviewer LANES
+(.claude/review-lanes = correctness,security,tests; agents code-reviewer-security/-tests, pinned like code-reviewer; per-lane records in
+.claude/.review-lanes.d/, marker only when all lanes PASS the same staged hash; any lane FAIL voids all). Warning: CLAUDE.md Agent Topology
+still says "two code-reviewer agents, never a differently named agent, max 2, last one wins": check it gets updated for lanes. ci-local.sh
+now runs non-slow checks in PARALLEL (KIT_CI_JOBS, cap 4; *.serial.sh to opt out): new local ci-checks that write files need .serial.sh.
+Kit scripts/agents/settings in such upgrades match NO security-paths regex -> security-sensitive.txt empty, no OWASP lines.
+SubagentStop matcher "code-reviewer" contains '-' so Claude Code treats it as an unanchored regex: it also fires for lane agents (harmless:
+record-pr-review.sh exits for non code-reviewer types; record-review is idempotent per lane).
+Round 2 (2026-12-06) PASS, no Warnings: CLAUDE.md rewritten for 3 lanes (matches void_lanes, post-commit rm, review-lanes in GATE_PATHS);
+7 defect lines appended (commit b211fa8: 3 tests, 1 correctness, 3 security). PR merge reviews still record ONLY agent_type code-reviewer
+(record-pr-review.sh l87): lanes do not apply to PR review. Nit left: CLAUDE.md pins bullet says "bump the agent file" (now 3 files).
+Round 3 (2026-12-06) PASS w/ 1 Warning: CLAUDE.md fixed (3 files, PR review = code-reviewer only); defects.jsonl now 9 b211fa8 lines.
+Warning: tests-lane note body neutralised but its MEMORY.md INDEX line still says "Warning not Critical". When a memory rule is
+removed, check the index hook line too (MEMORY.md is always loaded, so it carries the rule on its own).
+Round 4 (2026-12-06) PASS, no Warnings: tests-lane index line neutral; unstaged.diff empty; 13 b211fa8 defect lines (two share a class but
+differ in files = recorder dedupes on the whole entry, not class alone). security-sensitive.txt still empty -> no OWASP lines.
+Round 5 (2026-12-06) FAIL: new tests/kit/run-kit-gate-tests.sh (+ ci-check 14, runs every commit). Critical: `TMP_ROOT=$(cd "$(mktemp -d ..)" && pwd -P)`
+-> mktemp failure gives `cd ""` (no-op, rc 0 in bash) so TMP_ROOT = cwd = REAL repo and the EXIT trap rm -rf's it. For any shell test harness check:
+mktemp result validated before use, rm -rf traps guarded; GIT_INDEX_FILE/GIT_DIR/GIT_WORK_TREE unset before `git init` temp repos (pre-commit
+exports them; git re-reads the index after pre-commit). record-review.sh l199 removes the marker on every reviewer run (single-lane FAIL relies on it).
 PR #35 (2026-12-06, agent/registrar-check, head 4de4fae, PASS no Warnings): registrar dashboard read: 2FA Inactive, auto-renew off, expiry
 2027-12-05, transfer Unlock disabled (60-day new-registration rule, not an owner lock), DNSSEC active, WHOIS redaction on. Open now = extra
 CAs decision, turn on registrar 2FA, re-check transfer lock after 60 days (~2027-02-03, no date recorded in note), auto-renew decision, owner acceptance.

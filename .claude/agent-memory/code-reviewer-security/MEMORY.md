@@ -1,0 +1,1 @@
+- [Kit gate review patterns](kit_gate_review_patterns.md) — what to check on Kit upgrades: agent_type trust, lane proof, unguarded verdict files, hook-env GIT_* leak in shell tests

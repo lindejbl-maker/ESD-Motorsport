@@ -107,5 +107,23 @@ for fam in Opus Sonnet; do
   fi
 done
 
+# Reviewer lanes (2.28.0): a lane agent file, when present, is held to the same pin rules, and its pin must equal the code-reviewer's (a stale pin on a
+# lane would quietly run that lane on another model).
+for LANE in .claude/agents/code-reviewer-security.md .claude/agents/code-reviewer-tests.md; do
+  [ -e "$LANE" ] || continue
+  [ -r "$LANE" ] || { bad "cannot read $LANE"; continue; }
+  LFM=$(awk 'NR==1 { if ($0 !~ /^---[[:space:]]*$/) { bad=1; exit } next } /^---[[:space:]]*$/ { closed=1; exit } { print } END { if (bad) exit 3; if (!closed) exit 4 }' "$LANE") \
+    || { bad "$LANE has no closed '---' frontmatter block, so its pin cannot be read"; continue; }
+  [ "$(printf '%s\n' "$LFM" | grep -c '^model:')" -eq 1 ] || { bad "want exactly one 'model:' key in the frontmatter of $LANE"; continue; }
+  LPIN=$(printf '%s\n' "$LFM" | sed -n 's/^model:[[:space:]]*//p' | sed 's/[[:space:]][[:space:]]*#.*$//; s/[[:space:]]*$//' | sed "s/^\"\(.*\)\"\$/\1/; s/^'\(.*\)'\$/\1/")
+  if printf '%s' "$LPIN" | grep -Eq '^claude-opus-[0-9]+-[0-9]+(-[0-9]{8})?$'; then
+    LVER=$(printf '%s' "$LPIN" | sed -E 's/^claude-opus-([0-9]+)-([0-9]+).*$/\1.\2/')
+    ge "$LVER" "$OPUS_FLOOR" || bad "$LANE: pinned Opus $LVER is older than the floor $OPUS_FLOOR"
+    [ "$LPIN" = "$PIN" ] || bad "$LANE: pin '$LPIN' differs from the code-reviewer pin '$PIN'"
+  else
+    bad "$LANE: pin '$LPIN' is not a full Opus model ID (want claude-opus-<major>-<minor>[-YYYYMMDD])"
+  fi
+done
+
 [ "$rc" -eq 0 ] && echo "model-pins: ok (pin $PIN, floors opus $OPUS_FLOOR${SONNET_FLOOR:+, sonnet $SONNET_FLOOR})"
 exit "$rc"
