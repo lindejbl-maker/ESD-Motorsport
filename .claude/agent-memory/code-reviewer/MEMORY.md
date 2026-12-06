@@ -1,1 +1,1 @@
-- [ESD Motorsport context](project_esd_motorsport_context.md) — static GCP site + Kit 2.26.1; infra-gate regex gaps, .gitignore, Prettier HTML reformat checks; threat-note s9 honesty checks; custom domain is esdmotorsport.com (registrar facts unverified)
+- [ESD Motorsport context](project_esd_motorsport_context.md) — static GCP site + Kit 2.26.1; infra-gate regex gaps, .gitignore, Prettier HTML reformat checks; threat-note s9 honesty checks; custom domain is esdmotorsport.com; DNSSEC/CAA dig evidence likely intercepted
