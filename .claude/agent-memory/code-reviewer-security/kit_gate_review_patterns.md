@@ -43,5 +43,7 @@ Checks that paid off when reviewing Kit upgrades (first seen in the 2.26.1 -> 2.
 - Round 7 (same diff as round 6, re-run because the recorder saw only 1998/2467 lines read): the recorder checks that the WHOLE staged.diff was
   Read. Read it in chunks of <=300 lines in the long scripts range (500-line chunks can exceed the 25k-token Read cap around kit-readiness.sh).
   Also: an empty or comment-only .claude/review-lanes falls back to single-lane mode (fail-open, but the file is gated by an ask prompt) -> Suggestion.
+- Data-only "defect-log-data" commits (defects.jsonl + reviewer memory): check hunks are pure appends (no -lines), commit/kloc
+  fields consistent, memory adds no severity downgrade / skip rule; two lanes often log the same class twice (Suggestion only).
 - Defect-log count in the caller's summary can be off (said 6, diff had 7); count the added lines yourself.
 - I cannot read the vendor Kit folder (outside the project; guard blocks it), so installed-hash values cannot be verified.

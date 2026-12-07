@@ -1,1 +1,2 @@
+- [Site deploy paths](project_site_deploy_paths.md) — 3 ship paths; `**/.*` keeps dot-folder files; e2e hits python only; Stryker sandbox lacks scripts/
 - [Kit upgrade diffs](project_kit_upgrades.md) — judging Kit gate-script tests: tests/kit harness, void_lanes call sites, guard's two path lists

@@ -169,3 +169,20 @@ PR #37 (2026-12-06, agent/kit-2.28.0, head 5bf7260 = single commit on b211fa8, P
 .git/logs/HEAD for extra commits). Harness fixes in: mktemp validated + cleanup case-guard, GIT_* unset + GIT_CEILING_DIRECTORIES, check 14
 pins harness sha256. No PR-path matches security-paths -> no OWASP. Nits: harness l~2285 "any order" test duplicates l~2260; interrupt test
 relies on `sleep 2` timing; "code-reviewer" matcher + lane matcher = two concurrent recorder runs per lane (proof write race, fails closed).
+Defect-log check recipe: grep .claude/.recorder.log for "defect logged:" at each new line's timestamp; every appended line must have one (proves
+recorder-written, not hand-added). A lane re-run on the same diff re-logs its finding in new wording (e.g. defects.jsonl 111 vs 113) = Suggestion, never hand-edit.
+PR #38 (2026-12-07, agent/defect-log-data-3, head 5f99619 on 2f0ec36, PASS): data only (3 memory notes + 5 defect lines). Lanes log the same
+finding under differently worded classes (lines for comment-only lanes file appear twice) and rate it differently (security memory: Suggestion,
+tests lane: Warning) -> Suggestion only; review-source lines do not feed the release gate. "code-reviewer-security/" does NOT match the
+security-paths regex (needs ^ or / before "security"), so data PRs need no OWASP lines.
+security.txt (2026-12-07, agent/security-txt, PASS w/ 2 Warnings): .well-known/ added to build DIRS, .dockerignore, both Dockerfiles;
+check 13 compares DIRS vs .dockerignore only. Round 1 Warnings: firebase.json `ignore` "**/.*" unverified for .well-known; no MX for security@.
+CORRECTION (round 2, 2026-12-07): "**/.*" matches dot-NAMED files only, not files inside a dot folder (glob ignore only prunes children for
+patterns ending in /**); owner ran firebase-tools 15.38.1 lib/listFiles.js and it listed .well-known/security.txt (session record; I cannot
+read ~/.npm, guard blocks paths outside the project). A test now pins the ignore list. Lane memory notes claiming "drops dot folders" were wrong.
+Still: MX precondition enforced only by merge confirmation. For new published paths always check firebase.json `ignore`, not just the build list.
+Round 3 (2026-12-07) FAIL: tests/security-txt.test.js reads scripts/build-hosting-dir.sh + runs `git ls-files` relative to cwd. Stryker
+(stryker.conf.json, required check 45-mutation.heavy) runs vitest with cwd = .stryker-tmp/sandbox-* (worker process.chdir), ignorePatterns
+drops scripts/ .claude/ e2e/ assets/, and .stryker-tmp is git-ignored -> ENOENT + empty ls-files -> dry run fails. For ANY new vitest test
+that reads repo files or calls git: check it against stryker ignorePatterns and the sandbox cwd (fix: resolve from `git rev-parse --show-toplevel`).
+nginx `charset utf-8;` at server level is parity-safe (check 12 compares whole stripped conf; 13 only add_header lines).

@@ -1,0 +1,4 @@
+Contact: mailto:security@esdmotorsport.com
+Expires: 2027-11-30T00:00:00Z
+Preferred-Languages: en
+Canonical: https://esdmotorsport.com/.well-known/security.txt

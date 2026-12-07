@@ -112,3 +112,10 @@ test('booking form asks for a name, then opens WhatsApp with the message', async
   await expect(page.locator('#name-error')).toHaveCount(0);
   await expect(page.locator('.form-status')).toContainText('WhatsApp is opening');
 });
+
+test('the repository copy of security.txt is reachable (not a hosting check)', async ({ request }) => {
+  const response = await request.get('/.well-known/security.txt');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('text/plain');
+  expect(await response.text()).toContain('Contact: mailto:security@esdmotorsport.com');
+});

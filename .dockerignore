@@ -3,5 +3,6 @@
 !script.js
 !styles.css
 !assets/
+!.well-known/
 !test-env/
 !deploy/
