@@ -20,7 +20,7 @@
 ## 3. Trust boundaries and data flow
 
 - Visitor browser -> Google CDN (TLS, managed by Firebase) -> Firebase Hosting (static files). Fonts load from Google Fonts in the visitor's browser; the CSP allows only its two origins (fonts.googleapis.com for styles, fonts.gstatic.com for fonts).
-- Deploy path: `scripts/build-hosting-dir.sh` (also the Hosting pre-upload build step) builds `.firebase-public/` from the committed HEAD, containing only `index.html`, `script.js`, `styles.css` and `assets/`; then `firebase deploy --only hosting` uploads it from the owner's machine.
+- Deploy path: `scripts/build-hosting-dir.sh` (also the Hosting pre-upload build step) builds `.firebase-public/` from the committed HEAD, containing only `index.html`, `script.js`, `styles.css`, `assets/` and `.well-known/` (see `security-txt.md`); then `firebase deploy --only hosting` uploads it from the owner's machine.
 
 ## 4. What could go wrong
 

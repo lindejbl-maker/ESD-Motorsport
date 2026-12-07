@@ -57,7 +57,7 @@ All are `devDependencies` and the package is `"private": true`: vitest, @vitest/
 
 ## 8. Open questions
 
-- Answered 2026-12-05: the Cloud Run image (`deploy/Dockerfile`) copies only the nginx config, `index.html`, `script.js`, `styles.css` and `assets/`, and `.dockerignore` is an allow-list, so `node_modules` never reaches production. This holds as long as the image-based deploy in `cloud-run-deployment.md` is used; a source-based deploy is forbidden there because it would bypass the Dockerfile.
+- Answered 2026-12-05: the Cloud Run image (`deploy/Dockerfile`) copies only the nginx config, `index.html`, `script.js`, `styles.css`, `assets/` and `.well-known/security.txt`, and `.dockerignore` is an allow-list, so `node_modules` never reaches production. This holds as long as the image-based deploy in `cloud-run-deployment.md` is used; a source-based deploy is forbidden there because it would bypass the Dockerfile.
 
 ## 9. Review
 

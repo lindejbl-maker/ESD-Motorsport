@@ -8,7 +8,7 @@ ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT"
 OUT=.firebase-public
 FILES="index.html script.js styles.css"
-DIRS="assets"
+DIRS="assets .well-known"
 [ -z "$(git status --porcelain)" ] || { echo "build-hosting-dir: working tree is not clean; commit or stash first" >&2; exit 1; }
 [ "$(git rev-parse HEAD)" = "$(git rev-parse refs/remotes/origin/main 2>/dev/null || echo none)" ] \
   || { echo "build-hosting-dir: HEAD is not origin/main (run: git fetch origin && git checkout main && git pull)" >&2; exit 1; }

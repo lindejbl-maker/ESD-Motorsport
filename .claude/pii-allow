@@ -1,0 +1,3 @@
+# Email addresses the personal data check may let through: one anchored extended regex per line.
+# The public security contact published in .well-known/security.txt (a role address, chosen by the owner).
+^security@esdmotorsport\.com$
