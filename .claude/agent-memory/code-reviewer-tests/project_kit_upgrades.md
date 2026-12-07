@@ -25,3 +25,8 @@ sites; only the REVIEW-VERDICT: FAIL one was tested; security-verdict/OWASP/no-v
 in the temp repo and stop_hook_active:true). The guard has TWO path lists (GATE_PATHS for Write/Edit, GATE_IN_CMD for Bash): test
 additions in both. Record-review removes the marker at the start of every agent run (l.199), so "marker absent after X" assertions do
 not discriminate; assert on lane records / RC instead. kit-readiness.sh/kit-loop.sh untested = Warning while no gate reads .claude/.readiness.
+Round 6 (PASS, 296 cases): all 6 void sites, both guard lists, post-commit covered. Still-open gaps worth re-checking next time: load_lanes
+edge inputs (last line with no newline, comment-only file = silent single-lane), *.serial.sh isolation and KIT_CI_JOBS cap not discriminated,
+--by-human cleanup (TTY), no-jq prepare-review test skips when the safe PATH has jq (macOS ships /usr/bin/jq?). No hosted CI in this repo.
+Round 7 (same diff, re-run): the recorder needs EVERY line of staged.diff Read (it counts lines read). A 500-line chunk can go over the
+token limit (long regex lines in guard-review-marker.sh), so read in 250-line chunks from the start and check the last line is END-OF-DIFF.

@@ -36,5 +36,12 @@ Checks that paid off when reviewing Kit upgrades (first seen in the 2.26.1 -> 2.
   .git/config (origin, core.worktree, gpgsign) and inject files into the commit after review -> Critical. Authors run such tests by hand
   (clean env), so they pass until the first hooked commit. (2) a gated ci-checks.d file that just `exec`s an ungated script (tests/...)
   is a trampoline: the ungated file gets no ask prompt -> Warning (package.json/npm test is the pre-existing analogue here).
+- Round 6 of 2.28.0: both harness Criticals fixed (mktemp validated + cleanup trap only removes */kit-gate-tests.??????; GIT_* unset,
+  GIT_CONFIG_NOSYSTEM/GLOBAL, GIT_CEILING_DIRECTORIES, absolute-git-dir check in new_repo, sentinel test that discriminates). Trampoline
+  fixed by a sha256 pin of the ungated harness inside the gated check 14 (good pattern to accept). The 5 structural Warnings (lane proof,
+  readiness files, impostor agent name, memory not gated, void ordering) still open; the harness even asserts a single-lane proof is accepted.
+- Round 7 (same diff as round 6, re-run because the recorder saw only 1998/2467 lines read): the recorder checks that the WHOLE staged.diff was
+  Read. Read it in chunks of <=300 lines in the long scripts range (500-line chunks can exceed the 25k-token Read cap around kit-readiness.sh).
+  Also: an empty or comment-only .claude/review-lanes falls back to single-lane mode (fail-open, but the file is gated by an ask prompt) -> Suggestion.
 - Defect-log count in the caller's summary can be off (said 6, diff had 7); count the added lines yourself.
 - I cannot read the vendor Kit folder (outside the project; guard blocks it), so installed-hash values cannot be verified.

@@ -158,6 +158,14 @@ Round 5 (2026-12-06) FAIL: new tests/kit/run-kit-gate-tests.sh (+ ci-check 14, r
 -> mktemp failure gives `cd ""` (no-op, rc 0 in bash) so TMP_ROOT = cwd = REAL repo and the EXIT trap rm -rf's it. For any shell test harness check:
 mktemp result validated before use, rm -rf traps guarded; GIT_INDEX_FILE/GIT_DIR/GIT_WORK_TREE unset before `git init` temp repos (pre-commit
 exports them; git re-reads the index after pre-commit). record-review.sh l199 removes the marker on every reviewer run (single-lane FAIL relies on it).
+Round 6 (2026-12-06) PASS w/ 2 Warnings: mktemp validated + cleanup guarded by `*/kit-gate-tests.??????`, GIT_* unset + sentinel test, check 14
+pins harness sha256 (cannot verify a sha without a shell). Warnings: no-jq prepare-review test SKIPS when /usr/bin/jq exists (macOS 15+ ships it;
+fix = symlink-farm PATH without jq); TERM test uses system-wide `ps|grep sleep 31.7` + `pkill -f` (cross-talk with concurrent worktree runs).
+For shell test harnesses also check: "skipped" branches that print but never count, and process matching by global name instead of own PIDs.
 PR #35 (2026-12-06, agent/registrar-check, head 4de4fae, PASS no Warnings): registrar dashboard read: 2FA Inactive, auto-renew off, expiry
 2027-12-05, transfer Unlock disabled (60-day new-registration rule, not an owner lock), DNSSEC active, WHOIS redaction on. Open now = extra
 CAs decision, turn on registrar 2FA, re-check transfer lock after 60 days (~2027-02-03, no date recorded in note), auto-renew decision, owner acceptance.
+PR #37 (2026-12-06, agent/kit-2.28.0, head 5bf7260 = single commit on b211fa8, PASS no Warnings): PR diff == committed diff (check
+.git/logs/HEAD for extra commits). Harness fixes in: mktemp validated + cleanup case-guard, GIT_* unset + GIT_CEILING_DIRECTORIES, check 14
+pins harness sha256. No PR-path matches security-paths -> no OWASP. Nits: harness l~2285 "any order" test duplicates l~2260; interrupt test
+relies on `sleep 2` timing; "code-reviewer" matcher + lane matcher = two concurrent recorder runs per lane (proof write race, fails closed).
